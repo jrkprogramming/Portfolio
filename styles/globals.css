@@ -3,15 +3,17 @@
 @tailwind utilities;
 
 @layer components {
-  /* Primary hero/form CTA: gold fill, black label (~9.6:1 contrast on #000). */
+  /* Primary hero/form CTA: gold fill, black label (~9.6:1 contrast on #000).
+     min-h-44px meets the Apple HIG touch-target recommendation on the
+     QR-code-driven mobile flow. */
   .ctaButton {
-    @apply px-6 py-3 rounded-full bg-[#F7AB0A] text-black uppercase text-xs font-bold tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white;
+    @apply inline-flex min-h-[44px] items-center justify-center px-6 py-3 rounded-full bg-[#F7AB0A] text-black uppercase text-xs font-bold tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white;
   }
 
   /* Secondary pill button. Border lifted from #242424 (invisible on pure
      black) to zinc-700: 3:1 against #000 satisfies WCAG 2.2 non-text contrast. */
   .heroButton {
-    @apply px-6 py-3 border border-zinc-700 rounded-full uppercase text-xs tracking-widest text-gray-300 transition-colors hover:border-[#F7AB0A]/60 hover:text-[#F7AB0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7AB0A]/70;
+    @apply inline-flex min-h-[44px] items-center justify-center px-6 py-3 border border-zinc-700 rounded-full uppercase text-xs tracking-widest text-gray-300 transition-colors hover:border-[#F7AB0A]/60 hover:text-[#F7AB0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7AB0A]/70;
   }
 
   /* Idea form inputs: dark translucent fill, visible border, gold focus ring. */

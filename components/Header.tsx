@@ -28,12 +28,12 @@ function Header({}: Props) {
           className="hidden items-center space-x-6 pl-8 text-sm text-gray-300 sm:flex"
         >
           <Link href="#apps">
-            <a className="uppercase tracking-wider transition-colors hover:text-[#F7AB0A]">
+            <a className="inline-block py-1 uppercase tracking-wider transition-colors hover:text-[#F7AB0A]">
               Apps
             </a>
           </Link>
           <Link href="#ideas">
-            <a className="uppercase tracking-wider transition-colors hover:text-[#F7AB0A]">
+            <a className="inline-block py-1 uppercase tracking-wider transition-colors hover:text-[#F7AB0A]">
               Ideas
             </a>
           </Link>
@@ -46,9 +46,19 @@ function Header({}: Props) {
         transition={{ duration: 0.8 }}
         className="flex flex-row items-center text-gray-300"
       >
-        {/* Social Icons */}
-        <SocialIcon url="https://github.com/jrkprogramming" fgColor="gray" bgColor="transparent" />
-        <SocialIcon url="https://linkedin.com/in/joserafaelkaibigan" fgColor="gray" bgColor="transparent" />
+        {/* Social Icons — sized to 28px so links clear the WCAG 2.2 24x24 minimum. */}
+        <SocialIcon
+          url="https://github.com/jrkprogramming"
+          fgColor="gray"
+          bgColor="transparent"
+          style={{ height: 28, width: 28 }}
+        />
+        <SocialIcon
+          url="https://linkedin.com/in/joserafaelkaibigan"
+          fgColor="gray"
+          bgColor="transparent"
+          style={{ height: 28, width: 28 }}
+        />
       </motion.div>
     </header>
   )
