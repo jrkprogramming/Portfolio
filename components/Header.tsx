@@ -7,58 +7,48 @@ type Props = {}
 
 function Header({}: Props) {
   return (
-    <header className="sticky top-0 z-20 flex items-start justify-between mx-auto max-w-7xl xl:items-center">
+    <header className="sticky top-0 z-20 flex items-center justify-between mx-auto max-w-7xl px-4 py-3 xl:px-0">
       <motion.div
-        initial={{
-          x: -500,
-          opacity: 0,
-          scale: 0.5,
-        }}
-        animate={{
-          x: 0,
-          opacity: 1,
-          scale: 1,
-        }}
-        transition={{ duration: 1.5 }}
+        initial={{ x: -40, opacity: 0, scale: 0.9 }}
+        animate={{ x: 0, opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8 }}
         className="flex flex-row items-center"
       >
-        {/* Social Icons */}
-        <SocialIcon url="https://github.com/jrkprogramming" fgColor="gray" bgColor="transparent" />
-        {/* <SocialIcon
-          url="https://instagram.com/jrkviews"
-          fgColor="gray"
-          bgColor="transparent"
-        /> */}
-        <SocialIcon url="https://linkedin.com/in/joserafaelkaibigan" fgColor="gray" bgColor="transparent" />
+        {/* Wordmark doubles as back-to-top. */}
+        <Link href="#hero">
+          <a className="text-lg font-bold uppercase tracking-widest">
+            <span className="text-[#F7AB0A]">Kai</span>{' '}
+            <span className="text-white">Productions</span>
+          </a>
+        </Link>
+
+        {/* Section shortcuts, desktop only; hero CTAs cover mobile. */}
+        <nav
+          aria-label="Page sections"
+          className="hidden items-center space-x-6 pl-8 text-sm text-gray-300 sm:flex"
+        >
+          <Link href="#apps">
+            <a className="uppercase tracking-wider transition-colors hover:text-[#F7AB0A]">
+              Apps
+            </a>
+          </Link>
+          <Link href="#ideas">
+            <a className="uppercase tracking-wider transition-colors hover:text-[#F7AB0A]">
+              Ideas
+            </a>
+          </Link>
+        </nav>
       </motion.div>
 
       <motion.div
-        initial={{
-          x: 500,
-          opacity: 0,
-          scale: 0.5,
-        }}
-        animate={{
-          x: 0,
-          opacity: 1,
-          scale: 1,
-        }}
-        transition={{ duration: 1.5 }}
-        className="flex flex-row items-center text-gray-300 cursor-pointer"
+        initial={{ x: 40, opacity: 0, scale: 0.9 }}
+        animate={{ x: 0, opacity: 1, scale: 1 }}
+        transition={{ duration: 0.8 }}
+        className="flex flex-row items-center text-gray-300"
       >
-        {/* Avatar */}
-        {/* <SocialIcon
-          className="cursor-pointer"
-          network="email"
-          fgColor="gray"
-          bgColor="transparent"
-        /> */}
-        <svg className="w-6 h-6 mr-1 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-        </svg>
-        <a href="https://drive.google.com/file/d/1HgLOJaiAi9xBUlYYgBOvcti1Qol7kb62/view?usp=sharing" className="hidden text-sm text-gray-300 uppercase md:inline-flex">
-          Resumè
-        </a>
+        {/* Social Icons */}
+        <SocialIcon url="https://github.com/jrkprogramming" fgColor="gray" bgColor="transparent" />
+        <SocialIcon url="https://linkedin.com/in/joserafaelkaibigan" fgColor="gray" bgColor="transparent" />
       </motion.div>
     </header>
   )

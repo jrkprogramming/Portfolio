@@ -3,12 +3,20 @@
 @tailwind utilities;
 
 @layer components {
-  .heroButton {
-    @apply px-6 py-2 border-[#242424] rounded-full uppercase text-xs tracking-widest text-gray-500 transition-all hover:border-[#F7AB0A]/40 hover:text-[#F7AB0A]/40;
+  /* Primary hero/form CTA: gold fill, black label (~9.6:1 contrast on #000). */
+  .ctaButton {
+    @apply px-6 py-3 rounded-full bg-[#F7AB0A] text-black uppercase text-xs font-bold tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white;
   }
 
-  .contactInput {
-    @apply outline-none bg-slate-400/10 rounded-sm border-b px-6 py-4 border-[#242424] text-gray-500 placeholder-gray-500 transition-all focus:border-[#F7AB0A]/40 focus:text-[#F7AB0A]/40;
+  /* Secondary pill button. Border lifted from #242424 (invisible on pure
+     black) to zinc-700: 3:1 against #000 satisfies WCAG 2.2 non-text contrast. */
+  .heroButton {
+    @apply px-6 py-3 border border-zinc-700 rounded-full uppercase text-xs tracking-widest text-gray-300 transition-colors hover:border-[#F7AB0A]/60 hover:text-[#F7AB0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7AB0A]/70;
+  }
+
+  /* Idea form inputs: dark translucent fill, visible border, gold focus ring. */
+  .ideaInput {
+    @apply w-full outline-none bg-white/5 rounded-md border border-zinc-700 px-4 py-3 text-gray-200 placeholder-gray-500 transition-colors focus:border-[#F7AB0A] focus:ring-1 focus:ring-[#F7AB0A]/50;
   }
 
   .scrollbar-hide {
