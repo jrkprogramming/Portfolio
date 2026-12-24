@@ -1,28 +1,19 @@
-import { motion } from 'framer-motion'
-
 function About() {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1.5 }}
-      className="mx-auto flex max-w-4xl flex-col items-center px-6 py-28 text-center sm:min-h-screen sm:justify-center"
-    >
-      <h2 className="sectionLabel">About</h2>
-      <p className="mt-8 text-3xl font-semibold md:text-4xl">
-        Apps that feel <span className="underline decoration-[#F7AB0A] underline-offset-4">personal</span>
-      </p>
-      <p className="mt-8 text-lg leading-relaxed text-gray-300">
-        Kai Productions designs, builds and runs web apps that work well on a phone. We started with
-        things we wanted ourselves, like plant care, music, reading and money. Now we build for other
-        people and their businesses too.
-      </p>
-      <p className="mt-10 text-sm text-gray-400">
-        Built by <span className="font-semibold text-[#F7AB0A]">JRK</span>, software engineer and
-        product builder
-      </p>
-    </motion.div>
+    <div className="mx-auto grid max-w-7xl gap-6 px-5 pb-24 pt-10 sm:px-8 sm:pb-32 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
+      <h2 className="sectionTitle max-w-xl">We build apps we’d want to use ourselves</h2>
+      <div className="max-w-xl space-y-5 text-lg text-gray-300 lg:pt-2">
+        <p>
+          We started with things we wanted in our own lives, like plant care, recipes, music, reading
+          and money. Now we build for other people and their businesses too.
+        </p>
+        <p>
+          Everything is designed for a phone first and runs in the browser, so there is nothing to
+          download before your customers can try it.
+        </p>
+        <p className="text-white">Built by JRK, software engineer and product builder.</p>
+      </div>
+    </div>
   )
 }
 

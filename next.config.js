@@ -1,7 +1,11 @@
+// Vercel fills this in at build time, and it follows a custom domain once one is added.
+const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || 'jrk-portfolio.vercel.app'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  env: { SITE_URL: `https://${domain}` },
   async headers() {
     return [
       {

@@ -1,63 +1,89 @@
 export type AppStatus = 'live' | 'beta' | 'pilot'
 
+export type Screen = {
+  /** 780x1688 phone screenshot in /public/apps. Use made-up data, never a real person's. */
+  src: string
+  alt: string
+}
+
 export type AppEntry = {
+  /** Shown to visitors and saved with demo requests. */
   name: string
+  /** What it does for the person using it, in a few words. */
+  headline: string
   description: string
-  stack: string
   status: AppStatus
   /** Public URL. Only set this, with status 'live', once anyone can open it. */
   url?: string
-  /** Screenshot in /public/apps. Without one the card shows its icon. */
-  image?: string
-  icon: 'plant' | 'food' | 'building' | 'music' | 'book' | 'chart'
+  /** Featured apps get a wide section with two screens; the first is in front. */
+  featured?: { problem: string }
+  screens: Screen[]
+  /** Background colour behind the screens. */
+  tone?: string
 }
 
 export const APPS: AppEntry[] = [
   {
     name: 'Plant Tracker',
+    headline: 'Know what to water today',
     description:
-      'Know what to water today. Reminders, plant identification, shared greenhouses and an AI you can ask for care advice.',
-    stack: 'React · FastAPI · Supabase',
+      'A daily list of what is thirsty, reminders, plant identification from a photo, a greenhouse the whole household shares, and an AI that answers care questions.',
     status: 'live',
     url: 'https://jrk-plant-tracker.up.railway.app',
-    image: '/apps/plant-tracker.webp',
-    icon: 'plant',
+    featured: {
+      problem:
+        'Every plant is on its own schedule, and nobody at home remembers who watered what.',
+    },
+    screens: [
+      { src: '/apps/plant-today.webp', alt: 'Plant Tracker listing the plants that need water today' },
+      { src: '/apps/plant-detail.webp', alt: 'A Monstera in Plant Tracker with its watering schedule' },
+    ],
+    tone: '#14532f',
   },
   {
     name: 'Foodies',
+    headline: 'Every recipe, ready to cook',
     description:
-      'Save recipes from any link, cook step by step with timers, and keep a list of food spots by city.',
-    stack: 'React · FastAPI · Supabase',
+      'Save a recipe from a link, cook it step by step with timers, and keep a list of food spots for each city.',
     status: 'beta',
-    icon: 'food',
-  },
-  {
-    name: 'Groundwork',
-    description:
-      'Property records and receipts for a construction business, in Spanish first, replacing the spreadsheet.',
-    stack: 'React · FastAPI · Postgres',
-    status: 'pilot',
-    icon: 'building',
+    featured: {
+      problem: 'Recipes end up scattered across bookmarks and screenshots, and none are easy to follow at the stove.',
+    },
+    screens: [
+      { src: '/apps/foodies-kitchen.webp', alt: 'A recipe list in Foodies with ratings and cooking times' },
+      { src: '/apps/foodies-shakshuka.webp', alt: 'A shakshuka recipe in Foodies with a Start Cooking button' },
+    ],
+    tone: '#8c2f1b',
   },
   {
     name: 'jrk-tunes',
-    description: 'One music library across streaming services, with a DJ set builder.',
-    stack: 'React · FastAPI',
+    headline: 'All your music in one library',
+    description: 'Songs from Apple Music, YouTube Music and SoundCloud together, with playlists that mix all three.',
     status: 'beta',
-    icon: 'music',
+    screens: [{ src: '/apps/tunes-library.webp', alt: 'A music library with songs from three streaming services' }],
+    tone: '#4a2a8c',
   },
   {
     name: 'jrk-books',
-    description: 'A reading tracker with a log, a schedule and stats.',
-    stack: 'React · FastAPI',
+    headline: 'Finish the books you start',
+    description: 'Log what you read, get a daily page goal, and see your streaks and stats.',
     status: 'beta',
-    icon: 'book',
+    screens: [{ src: '/apps/books-today.webp', alt: 'A reading tracker showing pages left to read today' }],
+    tone: '#d9b48f',
   },
   {
     name: 'jrk-finance',
-    description: 'Net worth, read-only brokerage accounts and paper trading in one place.',
-    stack: 'React · FastAPI',
+    headline: 'See your whole net worth',
+    description: 'Investments, cash and debts in one place, with read-only links to brokerages.',
     status: 'beta',
-    icon: 'chart',
+    screens: [{ src: '/apps/finance-overview.webp', alt: 'A net worth overview with investments and cash' }],
+    tone: '#0f5e63',
+  },
+  {
+    name: 'Groundwork',
+    headline: 'Property records without the spreadsheet',
+    description: 'Property records and receipts for a construction business, in Spanish first.',
+    status: 'pilot',
+    screens: [],
   },
 ]
