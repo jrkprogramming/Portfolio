@@ -1,57 +1,53 @@
-import React from "react";
-import { Cursor, useTypewriter } from "react-simple-typewriter";
-import BackgroundCircles from "./BackgroundCircles";
-import Link from "next/link";
+import { Cursor, useTypewriter } from 'react-simple-typewriter'
+import BackgroundCircles from './BackgroundCircles'
+import { focusIdeaForm } from './focusIdeaForm'
 
-type Props = {};
-
-function Hero({}: Props) {
-  const [text, count] = useTypewriter({
-    words: [
-      "Hello, my name is José Rafael",
-      "I am a Software Developer",
-      "Let's Build Something Together",
-    ],
+function Hero({ onIdea }: { onIdea: () => void }) {
+  const [text] = useTypewriter({
+    words: ['We build apps', 'For people and businesses', 'Tell us your idea'],
     loop: true,
     delaySpeed: 2000,
-  });
+  })
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen space-y-8 overflow-hidden text-center">
+    <div className="relative -mt-16 flex h-svh flex-col items-center justify-center overflow-hidden px-5 text-center">
       <BackgroundCircles />
-      <img
-        className="relative object-cover w-32 h-32 mx-auto rounded-full"
-        src="https://i.imgur.com/2oloIjH.png"
-        alt="profile"
-      />
-      <div className="z-20">
-        <h2 className="text-sm uppercase text-gray-500 pb-2 tracking-[15px]">
-          Software Engineer
-        </h2>
-        <h1>
-          <span className="px-10 text-5xl font-semibold lg:text-6xl">
-            {text}
-            <Cursor cursorColor="#F7AB0A" />
+      <div className="relative z-20">
+        <p className="pb-3 pl-[0.5em] text-xs uppercase tracking-[0.5em] text-gray-400 sm:text-sm sm:tracking-[1em]">
+          Kai Productions
+        </p>
+        <h1 className="text-4xl font-semibold sm:text-5xl lg:text-6xl">
+          <span className="sr-only">We build apps for people and businesses</span>
+          {/* Fixed height, so the page does not jump as the words type. */}
+          <span aria-hidden="true" className="flex min-h-[2.3em] items-center justify-center sm:min-h-[1.2em]">
+            <span>
+              {text}
+              <Cursor cursorColor="#F7AB0A" />
+            </span>
           </span>
         </h1>
-
-        <div className="mt-5">
-          <Link href="#about">
-            <button className="heroButton">About</button>
-          </Link>
-          <Link href="#experience">
-            <button className="heroButton">Experience</button>
-          </Link>
-          <Link href="#skills">
-            <button className="heroButton">Skills</button>
-          </Link>
-          <Link href="#projects">
-            <button className="heroButton">Projects</button>
-          </Link>
+        <p className="mx-auto mt-4 max-w-md text-gray-300">
+          A small software studio. Have an app in mind? Tell us about it and we&#39;ll work out how
+          to build it with you.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#ideas"
+            onClick={() => {
+              onIdea()
+              focusIdeaForm()
+            }}
+            className="ctaButton"
+          >
+            Tell us your idea
+          </a>
+          <a href="#apps" className="heroButton">
+            See our apps
+          </a>
         </div>
       </div>
     </div>
-  );
+  )
 }
 
-export default Hero;
+export default Hero

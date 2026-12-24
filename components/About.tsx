@@ -1,40 +1,27 @@
-import React from 'react'
 import { motion } from 'framer-motion'
 
-type Props = {}
-
-function About({}: Props) {
+function About() {
   return (
     <motion.div
-      // This gives it that fade in effect.
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
       transition={{ duration: 1.5 }}
-      className="relative flex flex-col items-center h-screen px-10 mx-auto text-center md:text-left md:flex-row max-w-7xl justify-evenly"
+      className="mx-auto flex max-w-4xl flex-col items-center px-6 py-28 text-center sm:min-h-screen sm:justify-center"
     >
-      <h3 className="absolute top-24 uppercase tracking-[20px] text-gray-500 text-2xl">About</h3>
-
-      <motion.img
-        initial={{ x: -200 }}
-        whileInView={{ x: 0 }}
-        transition={{ duration: 1.2 }}
-        // viewport={{ once: true }}
-        src="https://i.imgur.com/wACl1ey.jpg"
-        className="-mb-20 md:mb-0 flex-shrink-0 w-56 h-56 rounded-full object-cover md:rounded-lg md:w-64 md:h-96 xl:w-[500px] xl:h-[600px]"
-      />
-
-      <div className="px-0 space-y-10 md:px-10">
-        <h4 className="text-4xl font-semibold ">
-          A little bit about {/* <span className="underline decoration-[#F7AB0A]">little</span>{" "} */}
-          myself:
-        </h4>
-        <p>
-          I am a Software Engineer with 5+ years experience in business operations and account management. Growth-focused, detail-oriented, and solutions-driven, apply an unwavering attitude to
-          solving client pain points as to writing clean and scalable code. Proven to develop strong relationships across cultures and provide decisive team leadership in a fast-paced environment.
-          Experienced in developing applications in TypeScript/JavaScript, Node.js, Express.js, Next.js/React, Python, and Django. and tackling challenging problems while building tools that enhance
-          our lives is my passion
-        </p>
-      </div>
+      <h2 className="sectionLabel">About</h2>
+      <p className="mt-8 text-3xl font-semibold md:text-4xl">
+        Apps that feel <span className="underline decoration-[#F7AB0A] underline-offset-4">personal</span>
+      </p>
+      <p className="mt-8 text-lg leading-relaxed text-gray-300">
+        Kai Productions designs, builds and runs web apps that work well on a phone. We started with
+        things we wanted ourselves, like plant care, music, reading and money. Now we build for other
+        people and their businesses too.
+      </p>
+      <p className="mt-10 text-sm text-gray-400">
+        Built by <span className="font-semibold text-[#F7AB0A]">JRK</span>, software engineer and
+        product builder
+      </p>
     </motion.div>
   )
 }

@@ -1,64 +1,36 @@
-import React from 'react'
-import { SocialIcon } from 'react-social-icons'
 import { motion } from 'framer-motion'
-import Link from 'next/link'
+import { focusIdeaForm } from './focusIdeaForm'
 
-type Props = {}
-
-function Header({}: Props) {
+function Header({ onIdea }: { onIdea: () => void }) {
   return (
-    <header className="sticky top-0 z-20 flex items-start justify-between mx-auto max-w-7xl xl:items-center">
+    <header className="sticky top-0 z-30 border-b border-white/5 bg-black/85 backdrop-blur">
       <motion.div
-        initial={{
-          x: -500,
-          opacity: 0,
-          scale: 0.5,
-        }}
-        animate={{
-          x: 0,
-          opacity: 1,
-          scale: 1,
-        }}
-        transition={{ duration: 1.5 }}
-        className="flex flex-row items-center"
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.8 }}
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8"
       >
-        {/* Social Icons */}
-        <SocialIcon url="https://github.com/jrkprogramming" fgColor="gray" bgColor="transparent" />
-        {/* <SocialIcon
-          url="https://instagram.com/jrkviews"
-          fgColor="gray"
-          bgColor="transparent"
-        /> */}
-        <SocialIcon url="https://linkedin.com/in/joserafaelkaibigan" fgColor="gray" bgColor="transparent" />
-      </motion.div>
-
-      <motion.div
-        initial={{
-          x: 500,
-          opacity: 0,
-          scale: 0.5,
-        }}
-        animate={{
-          x: 0,
-          opacity: 1,
-          scale: 1,
-        }}
-        transition={{ duration: 1.5 }}
-        className="flex flex-row items-center text-gray-300 cursor-pointer"
-      >
-        {/* Avatar */}
-        {/* <SocialIcon
-          className="cursor-pointer"
-          network="email"
-          fgColor="gray"
-          bgColor="transparent"
-        /> */}
-        <svg className="w-6 h-6 mr-1 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-        </svg>
-        <a href="https://drive.google.com/file/d/1HgLOJaiAi9xBUlYYgBOvcti1Qol7kb62/view?usp=sharing" className="hidden text-sm text-gray-300 uppercase md:inline-flex">
-          Resumè
+        <a href="#hero" className="focusRing rounded py-2 text-sm font-bold uppercase tracking-widest sm:text-lg">
+          <span className="text-[#F7AB0A]">Kai</span> Productions
         </a>
+        <nav aria-label="Page sections" className="flex items-center gap-5 text-sm sm:gap-6">
+          <a href="#about" className="navLink hidden sm:inline-block">
+            About
+          </a>
+          <a href="#apps" className="navLink">
+            Apps
+          </a>
+          <a
+            href="#ideas"
+            onClick={() => {
+              onIdea()
+              focusIdeaForm()
+            }}
+            className="navLink"
+          >
+            Your idea
+          </a>
+        </nav>
       </motion.div>
     </header>
   )
