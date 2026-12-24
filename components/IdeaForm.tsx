@@ -1,219 +1,222 @@
-import React, { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
-import { useForm, SubmitHandler } from 'react-hook-form'
+import { useForm, type SubmitHandler } from 'react-hook-form'
 import { CheckCircleIcon } from '@heroicons/react/24/solid'
+import { EMAIL_PATTERN, LIMITS, TIMELINE_OPTIONS } from '../lib/ideas'
 
-type Props = {}
-
-type IdeaInputs = {
+type Inputs = {
   name: string
   email: string
-  company?: string
+  company: string
   idea: string
-  timeline?: string
-  /** Honeypot: hidden from real users, filled by bots, rejected server-side. */
-  website?: string
+  timeline: string
+  /** Honeypot: hidden from people, filled in by bots, rejected by the server. */
+  website: string
 }
 
-type Status = 'idle' | 'submitting' | 'success' | 'error'
+type Props = { demoApp: string; onClearDemo: () => void }
 
-const TIMELINE_OPTIONS = ['Just exploring', 'Within a month', '1–3 months', '3–6 months', 'Flexible']
+const STEPS = [
+  ['Tell us your idea', 'A few sentences is plenty.'],
+  ['We review it', 'We look at who it helps, how we would build it and what it would take.'],
+  ['We get back to you', 'If it is a fit, we plan it and build it with you.'],
+]
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const GENERIC_ERROR = 'Something went wrong sending that. Please try again.'
 
-const IdeaForm = (_props: Props) => {
+function Field(props: {
+  id: string
+  label: string
+  optional?: boolean
+  error?: string
+  children: ReactNode
+}) {
+  return (
+    <div>
+      <label htmlFor={props.id} className="mb-2 block text-sm text-gray-200">
+        {props.label} {props.optional && <span className="text-gray-400">(optional)</span>}
+      </label>
+      {props.children}
+      {props.error && (
+        <p id={`${props.id}-error`} className="mt-1 text-sm text-red-300" role="alert">
+          {props.error}
+        </p>
+      )}
+    </div>
+  )
+}
+
+function IdeaForm({ demoApp, onClearDemo }: Props) {
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
-  } = useForm<IdeaInputs>()
+    formState: { errors, isSubmitting },
+  } = useForm<Inputs>()
+  const [sent, setSent] = useState(false)
+  const [failure, setFailure] = useState('')
 
-  const [status, setStatus] = useState<Status>('idle')
-  const [statusMessage, setStatusMessage] = useState('')
-
-  const onSubmit: SubmitHandler<IdeaInputs> = async (data) => {
-    setStatus('submitting')
-    setStatusMessage('')
+  const onSubmit: SubmitHandler<Inputs> = async (data) => {
+    setFailure('')
     try {
       const response = await fetch('/api/ideas', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, demoApp }),
       })
-      const payload = (await response.json().catch(() => null)) as { error?: string } | null
       if (!response.ok) {
-        throw new Error(payload?.error || 'Something went wrong sending your idea. Please try again.')
+        const payload = await response.json().catch(() => null)
+        setFailure(payload?.error || GENERIC_ERROR)
+        return
       }
-      setStatus('success')
+      setSent(true)
       reset()
-    } catch (error) {
-      setStatus('error')
-      setStatusMessage(
-        error instanceof Error
-          ? error.message
-          : 'Something went wrong sending your idea. Please try again.'
-      )
+      onClearDemo()
+    } catch {
+      // What they typed stays in the form, so a retry costs nothing.
+      setFailure(GENERIC_ERROR)
     }
   }
+
+  const invalid = (field: keyof Inputs) =>
+    errors[field] ? { 'aria-invalid': true, 'aria-describedby': `idea-${field}-error` } : {}
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
-      className="relative mx-auto flex max-w-2xl flex-col items-center px-6 py-28"
+      viewport={{ once: true }}
+      transition={{ duration: 1 }}
+      className="mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-24 sm:px-8 lg:min-h-screen lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-16"
     >
-      <div className="text-center">
-        <h3 className="uppercase tracking-[20px] text-gray-400 text-2xl">Ideas</h3>
-        <h4 className="mt-4 text-3xl md:text-4xl font-semibold">
-          Have an app in mind? <span className="text-[#F7AB0A]">Tell us about it.</span>
-        </h4>
-        <p className="mt-4 text-gray-400">
-          Tell us what the app should do, how soon you&#39;d want it, and where to reach you.
+      <div className="text-center lg:text-left">
+        <h2 className="sectionLabel lg:pl-0">Ideas</h2>
+        <p className="mt-6 text-3xl font-semibold md:text-4xl">
+          Have an app in mind?{' '}
+          <span className="block text-[#F7AB0A]">Tell us about it.</span>
         </p>
+        <ol className="mx-auto mt-10 max-w-md space-y-6 text-left lg:mx-0">
+          {STEPS.map(([title, detail], index) => (
+            <li key={title} className="flex gap-4">
+              <span
+                aria-hidden="true"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F7AB0A]/60 text-sm text-[#F7AB0A]"
+              >
+                {index + 1}
+              </span>
+              <div>
+                <p className="font-semibold">{title}</p>
+                <p className="mt-1 text-gray-300">{detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
 
-      {status === 'success' ? (
-        <div
-          className="mt-12 w-full rounded-xl border border-[#F7AB0A]/40 bg-[#F7AB0A]/5 p-8 text-center"
-          role="status"
-        >
+      {sent ? (
+        <div role="status" className="rounded-xl border border-[#F7AB0A]/40 bg-[#F7AB0A]/5 p-8 text-center">
           <CheckCircleIcon className="mx-auto h-10 w-10 text-[#F7AB0A]" aria-hidden="true" />
-          <h5 className="mt-4 text-xl font-semibold">Thanks — your idea is in.</h5>
-          <p className="mt-2 text-gray-300">
-            We&#39;ll read it and get back to you at the email you shared.
-          </p>
-          <button
-            type="button"
-            onClick={() => setStatus('idle')}
-            className="mt-6 min-h-[44px] rounded-full border border-zinc-700 px-6 py-2 text-sm text-gray-300 transition-colors hover:border-[#F7AB0A]/60 hover:text-[#F7AB0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7AB0A]/70"
-          >
-            Submit another idea
+          <p className="mt-4 text-xl font-semibold">Thanks, we got it.</p>
+          <p className="mt-2 text-gray-300">We&#39;ll read it and reply to the email you gave us.</p>
+          <button type="button" onClick={() => setSent(false)} className="heroButton mt-6">
+            Send another
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="relative mt-12 w-full space-y-5" noValidate>
-          {/* Honeypot: rendered off-screen so assistive tech and keyboards skip it,
-              but bots that fill every input still hit it. Server rejects any non-empty value. */}
+        <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5" noValidate>
           <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
             <label htmlFor="idea-website">Leave this field empty</label>
-            <input
-              id="idea-website"
-              type="text"
-              tabIndex={-1}
-              autoComplete="off"
-              {...register('website')}
-            />
+            <input id="idea-website" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
           </div>
 
+          {demoApp && (
+            <p className="flex items-center justify-between gap-4 rounded-md border border-[#F7AB0A]/40 bg-[#F7AB0A]/5 px-4 py-2 text-sm">
+              <span>
+                You&#39;re asking for a demo of <strong>{demoApp}</strong>.
+              </span>
+              <button type="button" onClick={onClearDemo} className="navLink shrink-0 underline">
+                Send an idea instead
+              </button>
+            </p>
+          )}
+
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label htmlFor="idea-name" className="mb-2 block text-sm text-gray-300">
-                Name <span className="text-[#F7AB0A]">*</span>
-              </label>
+            <Field id="idea-name" label="Name" error={errors.name?.message}>
               <input
                 id="idea-name"
                 type="text"
                 autoComplete="name"
-                placeholder="Your name"
+                maxLength={LIMITS.name}
                 className="ideaInput"
-                {...register('name', { required: 'Your name is required' })}
+                {...invalid('name')}
+                {...register('name', { required: 'Please add your name' })}
               />
-              {errors.name && (
-                <p className="mt-1 text-xs text-red-400" role="alert">
-                  {errors.name.message}
-                </p>
-              )}
-            </div>
-            <div>
-              <label htmlFor="idea-email" className="mb-2 block text-sm text-gray-300">
-                Email <span className="text-[#F7AB0A]">*</span>
-              </label>
+            </Field>
+            <Field id="idea-email" label="Email" error={errors.email?.message}>
               <input
                 id="idea-email"
                 type="email"
                 autoComplete="email"
-                placeholder="you@example.com"
+                maxLength={LIMITS.email}
                 className="ideaInput"
+                {...invalid('email')}
                 {...register('email', {
-                  required: 'Email is required',
-                  pattern: { value: EMAIL_PATTERN, message: 'Enter a valid email address' },
+                  required: 'Please add your email so we can reply',
+                  pattern: { value: EMAIL_PATTERN, message: 'That email does not look right' },
                 })}
               />
-              {errors.email && (
-                <p className="mt-1 text-xs text-red-400" role="alert">
-                  {errors.email.message}
-                </p>
-              )}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label htmlFor="idea-company" className="mb-2 block text-sm text-gray-300">
-                Company / business <span className="text-gray-500">(optional)</span>
-              </label>
+            </Field>
+            <Field id="idea-company" label="Business" optional>
               <input
                 id="idea-company"
                 type="text"
                 autoComplete="organization"
-                placeholder="Where you work"
+                maxLength={LIMITS.company}
                 className="ideaInput"
                 {...register('company')}
               />
-            </div>
-            <div>
-              <label htmlFor="idea-timeline" className="mb-2 block text-sm text-gray-300">
-                Timeline <span className="text-gray-500">(optional)</span>
-              </label>
+            </Field>
+            <Field id="idea-timeline" label="Timeline" optional>
               <select id="idea-timeline" className="ideaInput" {...register('timeline')}>
-                <option value="">Choose a timeline</option>
+                <option value="" className="bg-zinc-900">
+                  Choose one
+                </option>
                 {TIMELINE_OPTIONS.map((option) => (
                   <option key={option} value={option} className="bg-zinc-900">
                     {option}
                   </option>
                 ))}
               </select>
-            </div>
+            </Field>
           </div>
 
-          <div>
-            <label htmlFor="idea-text" className="mb-2 block text-sm text-gray-300">
-              What should the app do? <span className="text-[#F7AB0A]">*</span>
-            </label>
+          <Field
+            id="idea-idea"
+            label={demoApp ? 'What would you like to see?' : 'What should the app do?'}
+            error={errors.idea?.message}
+          >
             <textarea
-              id="idea-text"
-              rows={5}
-              placeholder="Describe the app, who it&#39;s for, and what makes it worth building."
+              id="idea-idea"
+              rows={6}
+              maxLength={LIMITS.idea}
+              placeholder={demoApp ? '' : 'Who is it for, and what problem does it solve?'}
               className="ideaInput resize-y"
-              {...register('idea', { required: 'Tell us a little about your idea' })}
+              {...invalid('idea')}
+              {...register('idea', { required: 'Please tell us a little about it' })}
             />
-            {errors.idea && (
-              <p className="mt-1 text-xs text-red-400" role="alert">
-                {errors.idea.message}
-              </p>
-            )}
-          </div>
+          </Field>
 
-          {status === 'error' && (
-            <p
-              role="alert"
-              className="rounded-md border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-300"
-            >
-              {statusMessage}
+          {failure && (
+            <p role="alert" className="rounded-md border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+              {failure}
             </p>
           )}
 
-          <button
-            type="submit"
-            disabled={status === 'submitting'}
-            className="ctaButton w-full disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {status === 'submitting' ? 'Sending…' : 'Send your idea'}
+          <button type="submit" disabled={isSubmitting} className="ctaButton w-full disabled:cursor-wait disabled:opacity-60">
+            {isSubmitting ? 'Sending…' : demoApp ? 'Request a demo' : 'Send your idea'}
           </button>
-          <p className="text-center text-xs text-gray-500">
-            We&#39;ll only use your contact details to reply about your idea.
+          <p className="text-center text-sm text-gray-400">
+            We use AI tools to help review ideas. We only use your contact details to reply to you.
           </p>
         </form>
       )}

@@ -2,28 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html,
+  body {
+    @apply bg-black text-white;
+    color-scheme: dark;
+  }
+}
+
 @layer components {
-  /* Primary hero/form CTA: gold fill, black label (~9.6:1 contrast on #000).
-     min-h-44px meets the Apple HIG touch-target recommendation on the
-     QR-code-driven mobile flow. */
+  .focusRing {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7AB0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black;
+  }
+
   .ctaButton {
-    @apply inline-flex min-h-[44px] items-center justify-center px-6 py-3 rounded-full bg-[#F7AB0A] text-black uppercase text-xs font-bold tracking-widest transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white;
+    @apply focusRing inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#F7AB0A] px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-[#ffc23d];
   }
 
-  /* Secondary pill button. Border lifted from #242424 (invisible on pure
-     black) to zinc-700: 3:1 against #000 satisfies WCAG 2.2 non-text contrast. */
   .heroButton {
-    @apply inline-flex min-h-[44px] items-center justify-center px-6 py-3 border border-zinc-700 rounded-full uppercase text-xs tracking-widest text-gray-300 transition-colors hover:border-[#F7AB0A]/60 hover:text-[#F7AB0A] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7AB0A]/70;
+    @apply focusRing inline-flex min-h-[44px] items-center justify-center rounded-full border border-zinc-600 px-6 py-3 text-sm text-gray-200 transition-colors hover:border-[#F7AB0A] hover:text-[#F7AB0A];
   }
 
-  /* Idea form inputs: dark translucent fill, visible border, gold focus ring. */
+  .navLink {
+    @apply focusRing rounded py-2 text-gray-300 transition-colors hover:text-[#F7AB0A];
+  }
+
+  /* The trailing letter-space is balanced on the left so the word looks centred. */
+  .sectionLabel {
+    @apply pl-[20px] text-2xl uppercase tracking-[20px] text-gray-400;
+  }
+
+  /* 16px text stops iOS zooming in when a field is tapped. */
   .ideaInput {
-    @apply w-full outline-none bg-white/5 rounded-md border border-zinc-700 px-4 py-3 text-gray-200 placeholder-gray-500 transition-colors focus:border-[#F7AB0A] focus:ring-1 focus:ring-[#F7AB0A]/50;
+    @apply w-full rounded-md border border-zinc-600 bg-zinc-950 px-4 py-3 text-base text-gray-100 placeholder-gray-400 outline-none transition-colors focus:border-[#F7AB0A] focus:ring-1 focus:ring-[#F7AB0A];
   }
 
   .scrollbar-hide {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
   .scrollbar-hide::-webkit-scrollbar {

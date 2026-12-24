@@ -1,64 +1,36 @@
-import React from 'react'
-import { SocialIcon } from 'react-social-icons'
 import { motion } from 'framer-motion'
-import Link from 'next/link'
+import { focusIdeaForm } from './focusIdeaForm'
 
-type Props = {}
-
-function Header({}: Props) {
+function Header({ onIdea }: { onIdea: () => void }) {
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between mx-auto max-w-7xl px-4 py-3 xl:px-0">
+    <header className="sticky top-0 z-30 border-b border-white/5 bg-black/85 backdrop-blur">
       <motion.div
-        initial={{ x: -40, opacity: 0, scale: 0.9 }}
-        animate={{ x: 0, opacity: 1, scale: 1 }}
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="flex flex-row items-center"
+        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8"
       >
-        {/* Wordmark doubles as back-to-top. */}
-        <Link href="#hero">
-          <a className="text-lg font-bold uppercase tracking-widest">
-            <span className="text-[#F7AB0A]">Kai</span>{' '}
-            <span className="text-white">Productions</span>
+        <a href="#hero" className="focusRing rounded py-2 text-sm font-bold uppercase tracking-widest sm:text-lg">
+          <span className="text-[#F7AB0A]">Kai</span> Productions
+        </a>
+        <nav aria-label="Page sections" className="flex items-center gap-5 text-sm sm:gap-6">
+          <a href="#about" className="navLink hidden sm:inline-block">
+            About
           </a>
-        </Link>
-
-        {/* Section shortcuts, desktop only; hero CTAs cover mobile. */}
-        <nav
-          aria-label="Page sections"
-          className="hidden items-center space-x-6 pl-8 text-sm text-gray-300 sm:flex"
-        >
-          <Link href="#apps">
-            <a className="inline-block py-1 uppercase tracking-wider transition-colors hover:text-[#F7AB0A]">
-              Apps
-            </a>
-          </Link>
-          <Link href="#ideas">
-            <a className="inline-block py-1 uppercase tracking-wider transition-colors hover:text-[#F7AB0A]">
-              Ideas
-            </a>
-          </Link>
+          <a href="#apps" className="navLink">
+            Apps
+          </a>
+          <a
+            href="#ideas"
+            onClick={() => {
+              onIdea()
+              focusIdeaForm()
+            }}
+            className="navLink"
+          >
+            Your idea
+          </a>
         </nav>
-      </motion.div>
-
-      <motion.div
-        initial={{ x: 40, opacity: 0, scale: 0.9 }}
-        animate={{ x: 0, opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8 }}
-        className="flex flex-row items-center text-gray-300"
-      >
-        {/* Social Icons — sized to 28px so links clear the WCAG 2.2 24x24 minimum. */}
-        <SocialIcon
-          url="https://github.com/jrkprogramming"
-          fgColor="gray"
-          bgColor="transparent"
-          style={{ height: 28, width: 28 }}
-        />
-        <SocialIcon
-          url="https://linkedin.com/in/joserafaelkaibigan"
-          fgColor="gray"
-          bgColor="transparent"
-          style={{ height: 28, width: 28 }}
-        />
       </motion.div>
     </header>
   )

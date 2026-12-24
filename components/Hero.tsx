@@ -1,14 +1,8 @@
-import React from 'react'
 import { Cursor, useTypewriter } from 'react-simple-typewriter'
 import BackgroundCircles from './BackgroundCircles'
-import Link from 'next/link'
 import { focusIdeaForm } from './focusIdeaForm'
 
-type Props = {}
-
-function Hero({}: Props) {
-  // Business-facing typewriter words: this page is customer-facing (QR code
-  // on business cards), so the hero speaks to visitors, not to a resume.
+function Hero({ onIdea }: { onIdea: () => void }) {
   const [text] = useTypewriter({
     words: ['We build apps', 'For people and businesses', 'Tell us your idea'],
     loop: true,
@@ -16,33 +10,40 @@ function Hero({}: Props) {
   })
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen space-y-8 overflow-hidden text-center">
+    <div className="relative -mt-16 flex h-svh flex-col items-center justify-center overflow-hidden px-5 text-center">
       <BackgroundCircles />
-      <div className="z-20">
-        <h2 className="text-sm uppercase text-gray-400 pb-2 tracking-[15px]">
+      <div className="relative z-20">
+        <p className="pb-3 pl-[0.5em] text-xs uppercase tracking-[0.5em] text-gray-400 sm:text-sm sm:tracking-[1em]">
           Kai Productions
-        </h2>
-        <h1>
-          {/* Responsive size + tighter padding keep the longest word readable at 375px. */}
-          <span className="px-4 text-4xl font-semibold sm:text-5xl lg:text-6xl">
-            {text}
-            <Cursor cursorColor="#F7AB0A" />
+        </p>
+        <h1 className="text-4xl font-semibold sm:text-5xl lg:text-6xl">
+          <span className="sr-only">We build apps for people and businesses</span>
+          {/* Fixed height, so the page does not jump as the words type. */}
+          <span aria-hidden="true" className="flex min-h-[2.3em] items-center justify-center sm:min-h-[1.2em]">
+            <span>
+              {text}
+              <Cursor cursorColor="#F7AB0A" />
+            </span>
           </span>
         </h1>
-        <p className="mt-4 mx-auto max-w-md text-gray-400">
-          A small software studio designing and shipping mobile-first apps — from plant care to
-          music.
+        <p className="mx-auto mt-4 max-w-md text-gray-300">
+          A small software studio. Have an app in mind? Tell us about it and we&#39;ll work out how
+          to build it with you.
         </p>
-
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Link href="#ideas">
-            <a onClick={focusIdeaForm} className="ctaButton">
-              Tell us your idea
-            </a>
-          </Link>
-          <Link href="#apps">
-            <a className="heroButton">See our apps</a>
-          </Link>
+          <a
+            href="#ideas"
+            onClick={() => {
+              onIdea()
+              focusIdeaForm()
+            }}
+            className="ctaButton"
+          >
+            Tell us your idea
+          </a>
+          <a href="#apps" className="heroButton">
+            See our apps
+          </a>
         </div>
       </div>
     </div>

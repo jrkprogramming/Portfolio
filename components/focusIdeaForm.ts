@@ -1,11 +1,10 @@
-// Shared behavior for every "request a demo" / "tell us your idea" link.
-// The anchor href jumps to the #ideas section (snap-scroll handles it), then
-// keyboard focus moves into the first form field without a second scroll.
+/**
+ * Move keyboard focus into the form after its link has scrolled there. Skipped
+ * on touch screens, where focusing would pop the keyboard over the form.
+ */
 export function focusIdeaForm() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
   window.setTimeout(() => {
-    const field = document.getElementById('idea-name')
-    if (field instanceof HTMLElement) {
-      field.focus({ preventScroll: true })
-    }
-  }, 200)
+    document.getElementById('idea-name')?.focus({ preventScroll: true })
+  }, 700)
 }

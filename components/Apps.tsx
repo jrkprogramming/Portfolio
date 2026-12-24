@@ -1,128 +1,111 @@
-import React from 'react'
+import Image from 'next/image'
 import { motion } from 'framer-motion'
-import Link from 'next/link'
+import {
+  BookOpenIcon,
+  BuildingOffice2Icon,
+  FireIcon,
+  ChartBarIcon,
+  MusicalNoteIcon,
+  SparklesIcon,
+} from '@heroicons/react/24/outline'
+import { APPS, type AppEntry, type AppStatus } from '../data/apps'
 import { focusIdeaForm } from './focusIdeaForm'
 
-type Props = {}
-
-type AppStatus = 'beta' | 'development'
-
-type App = {
-  name: string
-  description: string
-  stack: string
-  status: AppStatus
+const ICONS: Record<AppEntry['icon'], typeof BookOpenIcon> = {
+  plant: SparklesIcon,
+  food: FireIcon,
+  building: BuildingOffice2Icon,
+  music: MusicalNoteIcon,
+  book: BookOpenIcon,
+  chart: ChartBarIcon,
 }
 
-// Honest statuses only: no "Live" badge exists until a verified public demo
-// URL is supplied for an app. Until then every card routes to the idea form.
-const APPS: App[] = [
-  {
-    name: 'Plant Tracker',
-    description: 'Live plant care app with reminders and plant identification.',
-    stack: 'FastAPI · React/TS · Supabase',
-    status: 'beta',
-  },
-  {
-    name: 'jrk-tunes',
-    description: 'Mobile-first music hub with a DJ set builder.',
-    stack: 'FastAPI · React',
-    status: 'development',
-  },
-  {
-    name: 'jrk-books',
-    description: 'Reading tracker PWA: books, reading log, schedule, stats.',
-    stack: 'FastAPI · React',
-    status: 'beta',
-  },
-  {
-    name: 'jrk-finance',
-    description: 'Personal finance hub: net worth, read-only brokerages, paper trading.',
-    stack: 'FastAPI · React',
-    status: 'development',
-  },
-  {
-    name: 'Groundwork',
-    description: 'Spanish-first construction property records and receipt tracking.',
-    stack: '—',
-    status: 'development',
-  },
-  {
-    name: 'Foodies',
-    description: 'Meal prep and recipe app.',
-    stack: '—',
-    status: 'development',
-  },
-]
-
-const STATUS_LABEL: Record<AppStatus, string> = {
-  beta: 'Private beta — request a demo',
-  development: 'In development',
+const STATUS: Record<AppStatus, { label: string; className: string }> = {
+  live: { label: 'Live', className: 'border-emerald-400/50 text-emerald-300' },
+  beta: { label: 'Private beta', className: 'border-[#F7AB0A]/50 text-[#F7AB0A]' },
+  pilot: { label: 'Client pilot', className: 'border-zinc-500 text-gray-200' },
 }
 
-function StatusBadge({ status }: { status: AppStatus }) {
-  if (status === 'beta') {
-    return (
-      <span className="shrink-0 rounded-full border border-[#F7AB0A]/40 bg-[#F7AB0A]/10 px-3 py-1 text-[10px] uppercase tracking-wider text-[#F7AB0A]">
-        {STATUS_LABEL.beta}
-      </span>
-    )
-  }
+function Card({ app, index, onDemo }: { app: AppEntry; index: number; onDemo: (name: string) => void }) {
+  const Icon = ICONS[app.icon]
+  const status = STATUS[app.status]
   return (
-    <span className="shrink-0 rounded-full border border-zinc-700 bg-zinc-800/60 px-3 py-1 text-[10px] uppercase tracking-wider text-gray-300">
-      {STATUS_LABEL.development}
-    </span>
+    <motion.li
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, delay: (index % 3) * 0.08 }}
+      className="flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-950 transition-colors hover:border-zinc-600"
+    >
+      <div className="relative h-44 overflow-hidden border-b border-zinc-800 bg-gradient-to-br from-[#F7AB0A]/20 via-zinc-950 to-black">
+        {app.image ? (
+          <Image
+            src={app.image}
+            alt={`${app.name} screenshot`}
+            fill
+            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover object-top"
+          />
+        ) : (
+          <Icon aria-hidden="true" className="absolute inset-0 m-auto h-14 w-14 text-[#F7AB0A]" />
+        )}
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-xl font-semibold">{app.name}</h3>
+          <span className={`shrink-0 rounded-full border px-3 py-1 text-xs ${status.className}`}>
+            {status.label}
+          </span>
+        </div>
+        <p className="mt-3 text-gray-300">{app.description}</p>
+        <p className="mb-6 mt-3 text-sm text-gray-400">{app.stack}</p>
+        {app.status === 'live' && app.url ? (
+          <a href={app.url} target="_blank" rel="noopener noreferrer" className="ctaButton mt-auto">
+            Try it<span className="sr-only"> ({app.name}, opens in a new tab)</span>
+          </a>
+        ) : (
+          <a
+            href="#ideas"
+            onClick={() => {
+              onDemo(app.name)
+              focusIdeaForm()
+            }}
+            className="heroButton mt-auto"
+          >
+            Request a demo<span className="sr-only"> of {app.name}</span>
+          </a>
+        )}
+      </div>
+    </motion.li>
   )
 }
 
-const Apps = (_props: Props) => {
+function Apps({ onDemo }: { onDemo: (name: string) => void }) {
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      transition={{ duration: 1.5 }}
-      className="relative mx-auto max-w-6xl px-6 pt-28 pb-20"
-    >
-      <div className="text-center">
-        <h3 className="uppercase tracking-[20px] text-gray-400 text-2xl">Apps</h3>
-        <h4 className="mt-4 text-3xl md:text-4xl font-semibold">
-          Things we&#39;ve <span className="underline decoration-[#F7AB0A]">shipped</span>
-        </h4>
-        <p className="mt-4 mx-auto max-w-xl text-gray-400">
-          Real products, real users. Want a private walkthrough of any of them? Ask below.
-        </p>
+    <div className="relative isolate overflow-hidden">
+      {/* The skewed gold band from the original Projects section. */}
+      <div
+        aria-hidden="true"
+        className="absolute left-0 top-[30%] -z-10 h-[500px] w-full -skew-y-12 bg-[#F7AB0A]/10"
+      />
+      <div className="mx-auto max-w-6xl px-5 pb-20 pt-24 sm:px-8">
+        <div className="text-center">
+          <h2 className="sectionLabel">Apps</h2>
+          <p className="mt-6 text-3xl font-semibold md:text-4xl">
+            What we&#39;re{' '}
+            <span className="underline decoration-[#F7AB0A] underline-offset-4">building</span>
+          </p>
+          <p className="mx-auto mt-4 max-w-xl text-gray-300">
+            Open the live one, or ask for a walkthrough of the others.
+          </p>
+        </div>
+        <ul className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {APPS.map((app, index) => (
+            <Card key={app.name} app={app} index={index} onDemo={onDemo} />
+          ))}
+        </ul>
       </div>
-
-      <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {APPS.map((app, i) => (
-          <motion.article
-            key={app.name}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: i * 0.08 }}
-            className="flex flex-col rounded-xl border border-zinc-800 bg-zinc-900/60 p-6 transition-colors hover:border-zinc-700"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <h5 className="text-xl font-semibold text-white">{app.name}</h5>
-              <StatusBadge status={app.status} />
-            </div>
-            <p className="mt-3 flex-1 text-gray-300">{app.description}</p>
-            <p className="mt-4 text-xs uppercase tracking-wider text-gray-400">{app.stack}</p>
-            <Link href="#ideas" className="mt-6">
-              <a
-                onClick={focusIdeaForm}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#F7AB0A]/40 px-5 py-2 text-sm font-semibold text-[#F7AB0A] transition-colors hover:bg-[#F7AB0A]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7AB0A]/70"
-              >
-                Request a demo
-              </a>
-            </Link>
-          </motion.article>
-        ))}
-      </div>
-
-      {/* Skewed gold band, a nod to the original Projects section, kept behind the cards. */}
-      <div className="w-full absolute top-[30%] bg-[#F7AB0A]/5 left-0 h-[500px] -skew-y-12 -z-10" />
-    </motion.div>
+    </div>
   )
 }
 

@@ -1,31 +1,25 @@
-import React from 'react'
 import { motion } from 'framer-motion'
 
-type Props = {}
-
-function About({}: Props) {
+function About() {
   return (
     <motion.div
-      // Fade in, same motion language as the rest of the page.
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
+      viewport={{ once: true }}
       transition={{ duration: 1.5 }}
-      className="relative flex flex-col items-center justify-center h-screen px-6 mx-auto text-center max-w-4xl"
+      className="mx-auto flex max-w-4xl flex-col items-center px-6 py-28 text-center sm:min-h-screen sm:justify-center"
     >
-      <h3 className="absolute top-24 uppercase tracking-[20px] text-gray-400 text-2xl">About</h3>
-
-      <h4 className="text-3xl font-semibold md:text-4xl">
-        Apps that feel <span className="underline decoration-[#F7AB0A]">personal</span>
-      </h4>
-
-      <p className="mt-8 text-lg text-gray-300">
-        Kai Productions is a small software studio. We design and ship mobile-first web apps — plant
-        care, music, reading, money — built to scale, built to be used every day, and made with the
-        care you would expect from a product built for people you know.
+      <h2 className="sectionLabel">About</h2>
+      <p className="mt-8 text-3xl font-semibold md:text-4xl">
+        Apps that feel <span className="underline decoration-[#F7AB0A] underline-offset-4">personal</span>
       </p>
-
-      <p className="mt-10 text-xs uppercase tracking-widest text-gray-400">
-        Built by <span className="font-semibold text-[#F7AB0A]">JRK</span> · Software engineer &amp;
+      <p className="mt-8 text-lg leading-relaxed text-gray-300">
+        Kai Productions designs, builds and runs web apps that work well on a phone. We started with
+        things we wanted ourselves, like plant care, music, reading and money. Now we build for other
+        people and their businesses too.
+      </p>
+      <p className="mt-10 text-sm text-gray-400">
+        Built by <span className="font-semibold text-[#F7AB0A]">JRK</span>, software engineer and
         product builder
       </p>
     </motion.div>
