@@ -56,6 +56,21 @@ export const APPS: AppEntry[] = [
     tone: '#8c2f1b',
   },
   {
+    name: 'Threads',
+    headline: 'Your whole closet on your phone',
+    description:
+      'Photograph your clothes, browse them like a shop, and save outfits for the days ahead. Follow brands you like and add a new piece to an outfit before you buy it.',
+    status: 'beta',
+    featured: {
+      problem: 'It is hard to dress well from clothes you forgot you had.',
+    },
+    screens: [
+      { src: '/apps/threads-closet.webp', alt: 'A closet in Threads with shirts, a sweater and a jacket' },
+      { src: '/apps/threads-outfits.webp', alt: 'Saved outfits in Threads, each made of four pieces' },
+    ],
+    tone: '#28407a',
+  },
+  {
     name: 'jrk-tunes',
     headline: 'All your music in one library',
     description: 'Songs from Apple Music, YouTube Music and SoundCloud together, with playlists that mix all three.',
