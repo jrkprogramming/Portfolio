@@ -95,7 +95,7 @@ function Hero({ onIdea }: { onIdea: () => void }) {
           <Phone
             eager
             sizes={SIZES}
-            screen={{ src: '/apps/books-today.webp', alt: 'A reading tracker we built' }}
+            screen={{ src: '/apps/threads-closet.webp', alt: 'Threads, a wardrobe app we built' }}
             className="heroPhone absolute left-1/2 top-[20%] ml-[-46%] w-[36%] max-w-[230px] [animation-delay:120ms] lg:top-[30%] lg:w-[41%] lg:max-w-[280px]"
           />
           <Phone
