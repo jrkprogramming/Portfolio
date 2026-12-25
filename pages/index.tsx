@@ -11,42 +11,52 @@ import Footer from '../components/Footer'
 const DESCRIPTION =
   'Kai Productions is a small software studio that builds apps for people and businesses. See what we have made and tell us about the app you have in mind.'
 
+// Set in next.config.js. Link previews need full addresses.
+const SITE_URL = process.env.SITE_URL
+
 const Home: NextPage = () => {
   // Which app card sent the visitor to the form, if any.
   const [demoApp, setDemoApp] = useState('')
 
   return (
-    // Proximity, not mandatory: the apps and form are taller than a phone
-    // screen, and mandatory snapping fights people scrolling through them.
-    <div className="z-0 h-dvh snap-y snap-proximity overflow-x-hidden overflow-y-scroll scroll-smooth bg-black text-white scrollbar-hide motion-reduce:scroll-auto">
+    <>
       <Head>
         <title>Kai Productions | We build apps for people and businesses</title>
         <meta name="description" content={DESCRIPTION} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#000000" />
-        <meta property="og:title" content="Kai Productions" />
+        <link rel="icon" href="/favicon.ico" sizes="32x32" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta property="og:title" content="Have an app idea? We’ll build it with you." />
+        <meta property="og:site_name" content="Kai Productions" />
+        <meta property="og:url" content={SITE_URL} />
+        <meta property="og:image" content={`${SITE_URL}/og.png`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Kai Productions, with three of our apps on phones" />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
       <Header onIdea={() => setDemoApp('')} />
       <main>
-        <section id="hero" className="snap-start">
+        <section id="hero">
           <Hero onIdea={() => setDemoApp('')} />
         </section>
-        <section id="about" className="snap-start">
-          <About />
-        </section>
-        <section id="apps" className="snap-start">
+        <section id="apps">
           <Apps onDemo={setDemoApp} />
         </section>
-        <section id="ideas" className="snap-start">
+        <section id="about">
+          <About />
+        </section>
+        <section id="ideas">
           <IdeaForm demoApp={demoApp} onClearDemo={() => setDemoApp('')} />
         </section>
       </main>
       <Footer />
-    </div>
+    </>
   )
 }
 

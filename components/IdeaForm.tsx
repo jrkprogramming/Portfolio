@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from 'react'
-import { motion } from 'framer-motion'
 import { useForm, type SubmitHandler } from 'react-hook-form'
 import { CheckCircleIcon } from '@heroicons/react/24/solid'
 import { EMAIL_PATTERN, LIMITS, TIMELINE_OPTIONS } from '../lib/ideas'
@@ -82,39 +81,22 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
     errors[field] ? { 'aria-invalid': true, 'aria-describedby': `idea-${field}-error` } : {}
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 1 }}
-      className="mx-auto grid max-w-6xl gap-12 px-5 pb-20 pt-24 sm:px-8 lg:min-h-screen lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-16"
-    >
-      <div className="text-center lg:text-left">
-        <h2 className="sectionLabel lg:pl-0">Ideas</h2>
-        <p className="mt-6 text-3xl font-semibold md:text-4xl">
-          Have an app in mind?{' '}
-          <span className="block text-[#F7AB0A]">Tell us about it.</span>
-        </p>
-        <ol className="mx-auto mt-10 max-w-md space-y-6 text-left lg:mx-0">
-          {STEPS.map(([title, detail], index) => (
-            <li key={title} className="flex gap-4">
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#F7AB0A]/60 text-sm text-[#F7AB0A]"
-              >
-                {index + 1}
-              </span>
-              <div>
-                <p className="font-semibold">{title}</p>
-                <p className="mt-1 text-gray-300">{detail}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
+    <div className="bg-[#F7AB0A] text-black">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
+        <div>
+          <h2 className="sectionTitle">Tell us about your app</h2>
+          <ol className="mt-8 max-w-md space-y-5 text-lg">
+            {STEPS.map(([title, detail]) => (
+              <li key={title}>
+                <p className="font-bold">{title}</p>
+                <p>{detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
 
       {sent ? (
-        <div role="status" className="rounded-xl border border-[#F7AB0A]/40 bg-[#F7AB0A]/5 p-8 text-center">
+        <div role="status" className="self-start rounded-3xl bg-black p-8 text-center text-white sm:p-12">
           <CheckCircleIcon className="mx-auto h-10 w-10 text-[#F7AB0A]" aria-hidden="true" />
           <p className="mt-4 text-xl font-semibold">Thanks, we got it.</p>
           <p className="mt-2 text-gray-300">We&#39;ll read it and reply to the email you gave us.</p>
@@ -123,7 +105,7 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5" noValidate>
+        <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5 self-start rounded-3xl bg-black p-5 text-white sm:p-8" noValidate>
           <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
             <label htmlFor="idea-website">Leave this field empty</label>
             <input id="idea-website" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
@@ -220,7 +202,8 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
           </p>
         </form>
       )}
-    </motion.div>
+      </div>
+    </div>
   )
 }
 
