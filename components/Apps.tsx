@@ -34,16 +34,16 @@ function AppLink({ app, onDemo, className }: DemoProps) {
 
 type ShowcaseProps = {
   app: AppEntry
-  showcase: NonNullable<AppEntry['showcase']>
   flip: boolean
   onDemo: (name: string) => void
 }
 
-function Showcase({ app, showcase, flip, onDemo }: ShowcaseProps) {
-  const [front, back] = showcase.screens
+function Showcase({ app, flip, onDemo }: ShowcaseProps) {
+  const { problem, screens, tone } = app.showcase
+  const [front, back] = screens
   return (
     <article
-      style={{ backgroundColor: showcase.tone }}
+      style={{ backgroundColor: tone }}
       className="grid overflow-hidden rounded-3xl md:min-h-[540px] md:grid-cols-2"
     >
       <div className={`flex flex-col justify-center p-7 sm:p-10 lg:p-14 ${flip ? 'md:order-2' : ''}`}>
@@ -54,7 +54,7 @@ function Showcase({ app, showcase, flip, onDemo }: ShowcaseProps) {
         <dl className="mt-7 max-w-md space-y-5">
           <div>
             <dt className="font-semibold">The problem</dt>
-            <dd className="mt-1 text-white/85">{showcase.problem}</dd>
+            <dd className="mt-1 text-white/85">{problem}</dd>
           </div>
           <div>
             <dt className="font-semibold">What we built</dt>
@@ -88,34 +88,10 @@ function Apps({ onDemo }: { onDemo: (name: string) => void }) {
       </div>
 
       <div className="mt-10 space-y-6">
-        {APPS.map(
-          (app, index) =>
-            app.showcase && (
-              <Showcase
-                key={app.name}
-                app={app}
-                showcase={app.showcase}
-                flip={index % 2 === 1}
-                onDemo={onDemo}
-              />
-            ),
-        )}
+        {APPS.map((app, index) => (
+          <Showcase key={app.name} app={app} flip={index % 2 === 1} onDemo={onDemo} />
+        ))}
       </div>
-
-      {APPS.filter((app) => !app.showcase).map((app) => (
-        <div
-          key={app.name}
-          className="mt-14 flex flex-col gap-4 border-t border-white/15 pt-8 md:flex-row md:items-center md:justify-between md:gap-10"
-        >
-          <div>
-            <h3 className="text-2xl font-bold tracking-tight">{app.headline}</h3>
-            <p className="mt-2 text-gray-300">
-              {app.name}, {STATUS[app.status].toLowerCase()}. {app.description}
-            </p>
-          </div>
-          <AppLink app={app} onDemo={onDemo} className="textLink shrink-0 self-start md:self-center" />
-        </div>
-      ))}
     </div>
   )
 }

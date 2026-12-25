@@ -42,10 +42,6 @@
     @apply inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 py-3 font-semibold text-black transition-colors hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white;
   }
 
-  .textLink {
-    @apply focusRing inline-flex min-h-[44px] items-center rounded font-semibold text-[#F7AB0A] underline decoration-1 underline-offset-4 hover:decoration-2;
-  }
-
   .sectionTitle {
     @apply text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl;
   }

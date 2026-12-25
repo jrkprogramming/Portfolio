@@ -15,8 +15,8 @@ export type AppEntry = {
   status: AppStatus
   /** Public URL. Only set this, with status 'live', once anyone can open it. */
   url?: string
-  /** The full section: two screens, the first in front. Without it the app is a line of text. */
-  showcase?: {
+  /** What fills the app's section: two screens, the first in front. */
+  showcase: {
     problem: string
     screens: [Screen, Screen]
     /** Background colour. White text sits on it, so keep it dark. */
@@ -115,8 +115,17 @@ export const APPS: AppEntry[] = [
   },
   {
     name: 'Groundwork',
-    headline: 'Property records without the spreadsheet',
-    description: 'Property records and receipts for a construction business, in Spanish first.',
+    headline: 'Every property, from empty lot to signed lease',
+    description:
+      'For builders, property managers and real estate investors: one record per property with its budget, receipts, site photos, permits and contracts. Check the size and flood risk of a lot before you buy, and send your accountant the expenses with receipts attached. In English and Spanish.',
     status: 'pilot',
+    showcase: {
+      problem: 'Receipts ride around in the truck, photos sit on three phones, and the budget is in a spreadsheet only one person understands.',
+      screens: [
+        { src: '/apps/groundwork-properties.webp', alt: 'Properties in Groundwork, each with its phase, spending and budget' },
+        { src: '/apps/groundwork-lots.webp', alt: 'Lots for sale saved in Groundwork with price, size and checks' },
+      ],
+      tone: '#57483c',
+    },
   },
 ]
