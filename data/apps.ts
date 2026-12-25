@@ -26,6 +26,21 @@ export type AppEntry = {
 
 export const APPS: AppEntry[] = [
   {
+    name: 'Groundwork',
+    headline: 'Every property, from empty lot to signed lease',
+    description:
+      'For builders, property managers and real estate investors: one record per property with its budget, receipts, site photos, permits and contracts. Check the size and flood risk of a lot before you buy, and send your accountant the expenses with receipts attached. In English and Spanish.',
+    status: 'pilot',
+    showcase: {
+      problem: 'Receipts ride around in the truck, photos sit on three phones, and the budget is in a spreadsheet only one person understands.',
+      screens: [
+        { src: '/apps/groundwork-properties.webp', alt: 'Properties in Groundwork, each with its phase, spending and budget' },
+        { src: '/apps/groundwork-lots.webp', alt: 'Lots for sale saved in Groundwork with price, size and checks' },
+      ],
+      tone: '#57483c',
+    },
+  },
+  {
     name: 'Plant Tracker',
     headline: 'Know what to water today',
     description:
@@ -111,21 +126,6 @@ export const APPS: AppEntry[] = [
         { src: '/apps/finance-chart.webp', alt: 'A chart of net worth rising over six months' },
       ],
       tone: '#0f5e63',
-    },
-  },
-  {
-    name: 'Groundwork',
-    headline: 'Every property, from empty lot to signed lease',
-    description:
-      'For builders, property managers and real estate investors: one record per property with its budget, receipts, site photos, permits and contracts. Check the size and flood risk of a lot before you buy, and send your accountant the expenses with receipts attached. In English and Spanish.',
-    status: 'pilot',
-    showcase: {
-      problem: 'Receipts ride around in the truck, photos sit on three phones, and the budget is in a spreadsheet only one person understands.',
-      screens: [
-        { src: '/apps/groundwork-properties.webp', alt: 'Properties in Groundwork, each with its phase, spending and budget' },
-        { src: '/apps/groundwork-lots.webp', alt: 'Lots for sale saved in Groundwork with price, size and checks' },
-      ],
-      tone: '#57483c',
     },
   },
 ]
