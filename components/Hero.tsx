@@ -1,12 +1,58 @@
+import { useEffect, useRef, useState } from 'react'
 import { focusIdeaForm } from './focusIdeaForm'
-import { LogoMark } from './Logo'
 import Phone from './Phone'
 
 const SIZES = '(min-width: 1024px) 310px, (min-width: 640px) 270px, 45vw'
 
 function Hero({ onIdea }: { onIdea: () => void }) {
+  const hero = useRef<HTMLDivElement>(null)
+  const phones = useRef<HTMLDivElement>(null)
+  const canvas = useRef<HTMLCanvasElement>(null)
+  // True once the 3D scene has drawn over the plain phones and circles.
+  const [scene, setScene] = useState(false)
+
+  useEffect(() => {
+    let stop: (() => void) | undefined
+    let cancelled = false
+    async function start() {
+      if (!hero.current || !canvas.current || !phones.current) return
+      const boxes = Array.from(phones.current.querySelectorAll<HTMLElement>('.heroPhone'))
+      // Load after the page has settled: three.js never delays the first view.
+      const [{ startHeroScene }] = await Promise.all([
+        import('../lib/heroScene'),
+        ...boxes.flatMap((box) => box.getAnimations().map((animation) => animation.finished)),
+      ])
+      if (cancelled) return
+      const end = await startHeroScene({
+        canvas: canvas.current,
+        hero: hero.current,
+        phones: boxes,
+        animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+        onReady: () => !cancelled && setScene(true),
+        onLost: () => setScene(false),
+      })
+      if (cancelled) end()
+      else stop = end
+    }
+    // Without WebGL the plain version simply stays.
+    start().catch(() => setScene(false))
+    return () => {
+      cancelled = true
+      stop?.()
+    }
+  }, [])
+
   return (
-    <div className="relative isolate overflow-hidden">
+    <div ref={hero} className="relative isolate overflow-hidden">
+      <canvas
+        ref={canvas}
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 -z-10 h-full w-full transition-opacity duration-500 ${scene ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 bg-gradient-to-t from-black to-transparent"
+      />
       <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-10 sm:px-8 sm:pt-16 lg:h-[calc(100svh-4rem)] lg:max-h-[min(780px,58vw)] lg:min-h-[600px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-6 lg:pt-0">
         <div className="relative z-10 lg:pb-16">
           <h1 className="text-balance text-[2.75rem] font-bold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
@@ -34,9 +80,18 @@ function Hero({ onIdea }: { onIdea: () => void }) {
           </div>
         </div>
 
-        {/* Three of our apps in front of the K, cropped by the bottom of the section. */}
-        <div className="relative h-[80vw] max-h-[560px] lg:h-full lg:max-h-none">
-          <LogoMark className="absolute -top-2 left-1/2 -z-10 h-[120%] w-auto max-w-none -translate-x-[46%] text-[#F7AB0A] lg:top-[4%] lg:h-[112%] lg:-translate-x-[42%]" />
+        {/* Three of our apps, cropped by the bottom of the section. The 3D scene
+            takes its sizes and pictures from these, then covers them. */}
+        <div
+          ref={phones}
+          className={`relative h-[80vw] max-h-[560px] transition-opacity delay-200 duration-300 lg:h-full lg:max-h-none ${scene ? 'opacity-0' : ''}`}
+        >
+          <div aria-hidden="true" className="pulseCircles">
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
           <Phone
             eager
             sizes={SIZES}

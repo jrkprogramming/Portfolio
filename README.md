@@ -1,7 +1,7 @@
 # Kai Productions
 
 The Kai Productions website: what we build, and a form where people send us app
-ideas. Next.js (Pages Router) and Tailwind, hosted on Vercel.
+ideas. Next.js (Pages Router), Tailwind and three.js, hosted on Vercel.
 
 ## Run it
 
@@ -17,6 +17,7 @@ npm run dev
 - `data/apps.ts`: the apps on the page. To mark one live, set `status: 'live'` and its `url`. `featured` gives it a wide section.
 - `public/apps/`: phone screenshots, 780x1688. They show made-up data. Never use a real person's.
 - `public/og.png`: the picture shown when someone shares the link.
+- `lib/heroScene.ts`: the 3D hero. It covers the plain phones once loaded; without WebGL they stay.
 - `pages/api/ideas.ts`: saves a form submission as a GitHub issue.
 - `pages/dashboard.tsx`: private page for reviewing ideas.
 - `docs/idea-pipeline.md`: the stages an idea goes through, and the rules agents follow.
