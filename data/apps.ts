@@ -4,6 +4,8 @@ export type Screen = {
   /** 780x1688 phone screenshot in /public/apps. Use made-up data, never a real person's. */
   src: string
   alt: string
+  /** Short phrase shown under the plate as "FIG. 0N — caption". */
+  caption: string
 }
 
 export type AppEntry = {
@@ -15,11 +17,11 @@ export type AppEntry = {
   status: AppStatus
   /** Public URL. Only set this, with status 'live', once anyone can open it. */
   url?: string
-  /** What fills the app's section: two screens, the first in front. */
+  /** What fills the app's entry: a list of plates, the first one in front. */
   showcase: {
     problem: string
-    screens: [Screen, Screen]
-    /** Background colour. White text sits on it, so keep it dark. */
+    screens: Screen[]
+    /** Identity colour: the swatch, and the plates strip tinted to about 9% over paper. Use a 6-digit hex. */
     tone: string
   }
 }
@@ -34,8 +36,8 @@ export const APPS: AppEntry[] = [
     showcase: {
       problem: 'Receipts ride around in the truck, photos sit on three phones, and the budget is in a spreadsheet only one person understands.',
       screens: [
-        { src: '/apps/groundwork-properties.webp', alt: 'Properties in Groundwork, each with its phase, spending and budget' },
-        { src: '/apps/groundwork-lots.webp', alt: 'Lots for sale saved in Groundwork with price, size and checks' },
+        { src: '/apps/groundwork-properties.webp', alt: 'Properties in Groundwork, each with its phase, spending and budget', caption: 'Every property, its budget and phase' },
+        { src: '/apps/groundwork-lots.webp', alt: 'Lots for sale saved in Groundwork with price, size and checks', caption: 'Lots for sale, with size and flood checks' },
       ],
       tone: '#57483c',
     },
@@ -50,8 +52,9 @@ export const APPS: AppEntry[] = [
     showcase: {
       problem: 'Every plant is on its own schedule, and nobody at home remembers who watered what.',
       screens: [
-        { src: '/apps/plant-today.webp', alt: 'Plant Tracker listing the plants that need water today' },
-        { src: '/apps/plant-detail.webp', alt: 'A Monstera in Plant Tracker with its watering schedule' },
+        { src: '/apps/plant-today.webp', alt: 'Plant Tracker listing the plants that need water today', caption: 'What needs water today' },
+        { src: '/apps/plant-detail.webp', alt: 'A Monstera in Plant Tracker with its watering schedule', caption: 'One plant, its schedule and care notes' },
+        { src: '/apps/plant-collection.webp', alt: 'The shared greenhouse in Plant Tracker with every plant in the household', caption: 'The greenhouse the whole household shares' },
       ],
       tone: '#14532f',
     },
@@ -65,8 +68,9 @@ export const APPS: AppEntry[] = [
     showcase: {
       problem: 'Recipes end up scattered across bookmarks and screenshots, and none are easy to follow at the stove.',
       screens: [
-        { src: '/apps/foodies-kitchen.webp', alt: 'A recipe list in Foodies with ratings and cooking times' },
-        { src: '/apps/foodies-shakshuka.webp', alt: 'A shakshuka recipe in Foodies with a Start Cooking button' },
+        { src: '/apps/foodies-kitchen.webp', alt: 'A recipe list in Foodies with ratings and cooking times', caption: 'Every recipe, with ratings and times' },
+        { src: '/apps/foodies-shakshuka.webp', alt: 'A shakshuka recipe in Foodies with a Start Cooking button', caption: 'Cook it step by step, timers included' },
+        { src: '/apps/foodies-recipe.webp', alt: 'A recipe in Foodies, ready to cook step by step', caption: 'Save a recipe from a link in seconds' },
       ],
       tone: '#8c2f1b',
     },
@@ -80,8 +84,8 @@ export const APPS: AppEntry[] = [
     showcase: {
       problem: 'It is hard to dress well from clothes you forgot you had.',
       screens: [
-        { src: '/apps/threads-closet.webp', alt: 'A closet in Threads with shirts, a sweater and a jacket' },
-        { src: '/apps/threads-outfits.webp', alt: 'Saved outfits in Threads, each made of four pieces' },
+        { src: '/apps/threads-closet.webp', alt: 'A closet in Threads with shirts, a sweater and a jacket', caption: 'Your closet, photographed and browsable' },
+        { src: '/apps/threads-outfits.webp', alt: 'Saved outfits in Threads, each made of four pieces', caption: 'Outfits saved for the days ahead' },
       ],
       tone: '#28407a',
     },
@@ -94,8 +98,8 @@ export const APPS: AppEntry[] = [
     showcase: {
       problem: 'Your songs are split across three streaming services, and no playlist can hold all of them.',
       screens: [
-        { src: '/apps/tunes-library.webp', alt: 'A music library with songs from three streaming services' },
-        { src: '/apps/tunes-playlist.webp', alt: 'A playlist called Sunday cooking that mixes three services' },
+        { src: '/apps/tunes-library.webp', alt: 'A music library with songs from three streaming services', caption: 'One library across three services' },
+        { src: '/apps/tunes-playlist.webp', alt: 'A playlist called Sunday cooking that mixes three services', caption: 'A playlist that mixes all three' },
       ],
       tone: '#4a2a8c',
     },
@@ -108,8 +112,8 @@ export const APPS: AppEntry[] = [
     showcase: {
       problem: 'You start plenty of books, then lose your place and the habit.',
       screens: [
-        { src: '/apps/books-today.webp', alt: 'A reading tracker showing pages left to read today' },
-        { src: '/apps/books-library.webp', alt: 'A shelf of twelve books with reading progress' },
+        { src: '/apps/books-today.webp', alt: 'A reading tracker showing pages left to read today', caption: "Today's pages, and the streak" },
+        { src: '/apps/books-library.webp', alt: 'A shelf of twelve books with reading progress', caption: 'The shelf, with progress on every book' },
       ],
       tone: '#855510',
     },
@@ -122,8 +126,8 @@ export const APPS: AppEntry[] = [
     showcase: {
       problem: 'Checking how you are doing means signing in to every bank and brokerage one by one.',
       screens: [
-        { src: '/apps/finance-overview.webp', alt: 'A net worth overview with investments and cash' },
-        { src: '/apps/finance-chart.webp', alt: 'A chart of net worth rising over six months' },
+        { src: '/apps/finance-overview.webp', alt: 'A net worth overview with investments and cash', caption: 'Net worth: investments, cash and debts' },
+        { src: '/apps/finance-chart.webp', alt: 'A chart of net worth rising over six months', caption: 'Six months, one line' },
       ],
       tone: '#0f5e63',
     },
