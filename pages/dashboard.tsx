@@ -73,12 +73,12 @@ function Login() {
   return (
     <form onSubmit={submit} className="mx-auto mt-24 max-w-sm space-y-4 px-5">
       <h1 className="text-2xl font-semibold">Ideas dashboard</h1>
-      <label htmlFor="password" className="block text-sm text-gray-200">
+      <label htmlFor="password" className="monoLabel block">
         Password
       </label>
       <input id="password" name="password" type="password" autoComplete="current-password" required className="ideaInput" />
       {error && (
-        <p role="alert" className="text-sm text-red-300">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -104,10 +104,10 @@ function IdeaCard({ idea }: { idea: DashboardIdea }) {
   }
 
   return (
-    <li className="rounded-xl border border-zinc-800 bg-zinc-950 p-5 sm:p-6">
+    <li className="rounded-xl border border-rule bg-paper p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="min-w-0 break-words text-lg font-semibold">{idea.title}</h2>
-        <p className="text-sm text-gray-400">
+        <p className="text-sm text-inksoft">
           {new Date(idea.createdAt).toLocaleDateString('en-US', {
             month: 'short',
             day: 'numeric',
@@ -117,31 +117,31 @@ function IdeaCard({ idea }: { idea: DashboardIdea }) {
         </p>
       </div>
       {person && (
-        <p className="mt-1 break-words text-sm text-gray-300">
+        <p className="mt-1 break-words text-sm text-inksoft">
           {person.name}
           {person.company && `, ${person.company}`}
           {' · '}
           <a
             href={`mailto:${encodeURIComponent(person.email)}?subject=${encodeURIComponent('Your app idea')}`}
-            className="focusRing rounded text-[#F7AB0A] underline underline-offset-2"
+            className="focusRing rounded text-ink underline underline-offset-2"
           >
             {person.email}
           </a>
           {person.timeline && ` · ${person.timeline}`}
         </p>
       )}
-      <p className="mt-4 max-w-prose whitespace-pre-wrap break-words text-gray-100">
+      <p className="mt-4 max-w-prose whitespace-pre-wrap break-words text-ink">
         {person ? person.idea : idea.rawBody}
       </p>
 
       {idea.brief && (
-        <details open={idea.stage === 'review'} className="mt-5 rounded-md border border-[#F7AB0A]/30 bg-[#F7AB0A]/5 p-4">
-          <summary className="focusRing cursor-pointer rounded font-semibold text-[#F7AB0A]">Agents&#39; brief</summary>
-          <p className="mt-3 max-w-prose whitespace-pre-wrap break-words text-sm leading-relaxed text-gray-200">{idea.brief}</p>
+        <details open={idea.stage === 'review'} className="mt-5 rounded-md border border-rule bg-gold/10 p-4">
+          <summary className="focusRing cursor-pointer rounded font-semibold text-ink">Agents&#39; brief</summary>
+          <p className="mt-3 max-w-prose whitespace-pre-wrap break-words text-sm leading-relaxed text-ink">{idea.brief}</p>
         </details>
       )}
       {idea.stage === 'review' && !idea.brief && (
-        <p className="mt-5 text-sm text-gray-400">The agents have not posted a brief on this issue.</p>
+        <p className="mt-5 text-sm text-inksoft">The agents have not posted a brief on this issue.</p>
       )}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -161,7 +161,7 @@ function IdeaCard({ idea }: { idea: DashboardIdea }) {
         </a>
       </div>
       {error && (
-        <p role="alert" className="mt-3 text-sm text-red-300">
+        <p role="alert" className="mt-3 text-sm text-danger">
           {error}
         </p>
       )}
@@ -197,7 +197,7 @@ function Ideas({ ideas }: { ideas: DashboardIdea[] }) {
         </div>
       </div>
       {signOutError && (
-        <p role="alert" className="mt-2 text-sm text-red-300">
+        <p role="alert" className="mt-2 text-sm text-danger">
           {signOutError}
         </p>
       )}
@@ -211,15 +211,15 @@ function Ideas({ ideas }: { ideas: DashboardIdea[] }) {
             onClick={() => setStage(item.id)}
             className={`focusRing min-h-[44px] rounded-full border px-4 text-sm transition-colors ${
               stage === item.id
-                ? 'border-[#F7AB0A] bg-[#F7AB0A] font-semibold text-black'
-                : 'border-zinc-700 text-gray-200 hover:border-zinc-500'
+                ? 'border-gold bg-gold font-semibold text-ink'
+                : 'border-inksoft text-ink hover:border-ink'
             }`}
           >
             {item.label} <span className="tabular-nums">{count(item.id)}</span>
           </button>
         ))}
       </div>
-      <p className="mt-4 text-sm text-gray-400">{current.hint}</p>
+      <p className="mt-4 text-sm text-inksoft">{current.hint}</p>
 
       {shown.length ? (
         <ul className="mt-6 space-y-4">
@@ -228,7 +228,7 @@ function Ideas({ ideas }: { ideas: DashboardIdea[] }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-6 rounded-xl border border-dashed border-zinc-700 px-6 py-12 text-center text-gray-300">
+        <p className="mt-6 rounded-xl border border-dashed border-inksoft px-6 py-12 text-center text-inksoft">
           {ideas.length ? 'Nothing here right now.' : 'No ideas yet. They show up here as soon as someone sends the form.'}
         </p>
       )}
@@ -238,7 +238,7 @@ function Ideas({ ideas }: { ideas: DashboardIdea[] }) {
 
 export default function Dashboard(props: Props) {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="min-h-screen bg-paper text-ink">
       <Head>
         <title>Ideas | Kai Productions</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -247,10 +247,10 @@ export default function Dashboard(props: Props) {
       {props.view === 'ideas' && <Ideas ideas={props.ideas} />}
       {props.view === 'login' && <Login />}
       {props.view === 'off' && (
-        <p className="px-5 pt-24 text-center text-gray-300">The dashboard is not switched on. See the README for setup.</p>
+        <p className="px-5 pt-24 text-center text-inksoft">The dashboard is not switched on. See the README for setup.</p>
       )}
       {props.view === 'error' && (
-        <p className="px-5 pt-24 text-center text-gray-300">
+        <p className="px-5 pt-24 text-center text-inksoft">
           Could not load ideas from GitHub. Check that the token still works, then refresh.
         </p>
       )}

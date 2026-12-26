@@ -3,10 +3,20 @@
 @tailwind utilities;
 
 @layer base {
+  /* Mirrored in tailwind.config.js (theme.extend.colors). */
+  :root {
+    --paper: #eaeae8;
+    --ink: #1a1a19;
+    --inksoft: #55554f;
+    --rule: #c9c9c3;
+    --gold: #f7ab0a;
+    --danger: #b42318;
+  }
+
   html,
   body {
-    @apply bg-black text-white;
-    color-scheme: dark;
+    @apply bg-paper text-ink;
+    color-scheme: light;
   }
 
   html {
@@ -22,24 +32,26 @@
 
 @layer components {
   .focusRing {
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F7AB0A] focus-visible:ring-offset-2 focus-visible:ring-offset-black;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+  }
+
+  /* Labels, kickers, counters, status tags and captions. */
+  .monoLabel {
+    @apply font-mono text-xs uppercase text-inksoft sm:text-[13px];
+    letter-spacing: 0.14em;
   }
 
   .ctaButton {
-    @apply focusRing inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#F7AB0A] px-6 py-3 font-semibold text-black transition-colors hover:bg-[#ffc23d];
+    @apply focusRing inline-flex min-h-[44px] items-center justify-center rounded-full bg-gold px-6 py-3 font-semibold text-ink transition-colors hover:bg-[#ffc23d];
   }
 
   .heroButton {
-    @apply focusRing inline-flex min-h-[44px] items-center justify-center rounded-full border border-zinc-600 bg-black/70 px-6 py-3 font-semibold text-gray-200 transition-colors hover:border-[#F7AB0A] hover:text-[#F7AB0A];
+    @apply focusRing inline-flex min-h-[44px] items-center justify-center rounded-full border border-ink bg-transparent px-6 py-3 font-semibold text-ink transition-colors hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper focus-visible:ring-offset-paper;
   }
 
   .navLink {
-    @apply focusRing rounded py-2 text-gray-300 transition-colors hover:text-[#F7AB0A];
-  }
-
-  /* On the coloured app panels. */
-  .lightButton {
-    @apply inline-flex min-h-[44px] items-center justify-center rounded-full bg-white px-6 py-3 font-semibold text-black transition-colors hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white;
+    @apply focusRing rounded py-2 font-mono text-xs uppercase text-inksoft transition-colors hover:text-ink hover:underline hover:underline-offset-4 focus-visible:text-ink focus-visible:underline focus-visible:underline-offset-4;
+    letter-spacing: 0.14em;
   }
 
   .sectionTitle {
@@ -51,7 +63,7 @@
     padding: 0.35rem;
     border-radius: 13.5% / 6.5%;
     background: linear-gradient(145deg, #5b5b60, #18181a 22%, #0c0c0d 70%, #3a3a3e);
-    box-shadow: 0 24px 48px -12px rgb(0 0 0 / 0.65);
+    box-shadow: 0 24px 48px -12px rgb(26 26 25 / 0.45);
   }
 
   .phoneScreen {
@@ -71,7 +83,7 @@
   }
 
   .pulseCircles i {
-    @apply absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-zinc-600;
+    @apply absolute -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/20;
     width: calc(var(--size) * 1px);
     height: calc(var(--size) * 1px);
     --size: 300;
@@ -99,7 +111,32 @@
 
   /* 16px text stops iOS zooming in when a field is tapped. */
   .ideaInput {
-    @apply w-full rounded-md border border-zinc-600 bg-zinc-950 px-4 py-3 text-base text-gray-100 placeholder-gray-400 outline-none transition-colors focus:border-[#F7AB0A] focus:ring-1 focus:ring-[#F7AB0A];
+    @apply w-full rounded-md border border-inksoft bg-paper px-4 py-3 text-base text-ink placeholder-inksoft outline-none transition-colors focus:border-ink focus:ring-2 focus:ring-ink;
+  }
+
+  /* The plates carousel strip. */
+  .platesStrip {
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .platesStrip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .platesStrip:focus-visible {
+    @apply outline-none ring-2 ring-inset ring-ink;
+  }
+
+  .plate {
+    scroll-snap-align: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .platesStrip {
+      scroll-behavior: smooth;
+    }
   }
 }
 

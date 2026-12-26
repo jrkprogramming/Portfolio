@@ -9,6 +9,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
  */
 
 const GOLD = '#F7AB0A'
+const INK = '#1A1A19'
+const PAPER = '#EAEAE8'
 const FOV = 32
 const RIPPLES = 4
 
@@ -56,7 +58,7 @@ const circlesMaterial = (uniforms: Record<string, THREE.IUniform>) =>
     uniforms,
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     vertexShader: /* glsl */ `
       varying vec2 vPos;
       void main() {
@@ -66,7 +68,7 @@ const circlesMaterial = (uniforms: Record<string, THREE.IUniform>) =>
     `,
     fragmentShader: /* glsl */ `
       uniform float uStep;
-      uniform vec3 uGold;
+      uniform vec3 uInk;
       varying vec2 vPos;
       ${WAVES}
 
@@ -81,13 +83,18 @@ const circlesMaterial = (uniforms: Record<string, THREE.IUniform>) =>
         float turn = atan(vPos.y, vPos.x) / 6.28318 + uTime * 0.012 * (mod(index, 4.0) < 2.0 ? 1.0 : -1.0);
         float dash = smoothstep(0.0, 0.04, abs(fract(turn * index * 7.0) - 0.5) - 0.17);
         float arc = smoothstep(0.42, 0.5, abs(fract(turn) - 0.5) + 0.2);
-        float grey = ring * mix(0.2, 0.34 * dash, mod(index, 2.0));
+        // Ink on paper: hairline rings (peak 0.5), soft travelling washes (peak 0.28),
+        // click ripples as rings (peak 0.5) and a faint centre wash (peak 0.08).
+        float hair = ring * mix(0.2, 0.34 * dash, mod(index, 2.0)) * 1.5;
         float lit = ring * arc * 0.5 * step(mod(index, 3.0), 0.5);
+        float rings = max(hair, lit);
 
         float fade = 1.0 - smoothstep(0.35 * uReach, uReach, r);
-        float glow = 0.2 * exp(-r * r / (uStep * uStep * 14.0));
-        vec3 color = vec3(0.62) * grey + uGold * (lit + glow + w * 0.26 + pow(min(w, 1.0), 4.0) * 0.55 + ring * w * 1.2);
-        gl_FragColor = vec4(color * fade, 1.0);
+        float glow = 0.08 * exp(-r * r / (uStep * uStep * 14.0));
+        float wash = 0.28 * min(w, 1.0);
+        float ripple = 0.5 * ring * min(w, 1.0);
+        float alpha = min(max(max(rings, ripple), max(wash, glow)), 0.5) * fade;
+        gl_FragColor = vec4(uInk, alpha);
       }
     `,
   })
@@ -97,7 +104,7 @@ const dotsMaterial = (uniforms: Record<string, THREE.IUniform>) =>
     uniforms,
     transparent: true,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    blending: THREE.NormalBlending,
     vertexShader: /* glsl */ `
       uniform float uPixel;
       varying float vLit;
@@ -113,13 +120,15 @@ const dotsMaterial = (uniforms: Record<string, THREE.IUniform>) =>
       }
     `,
     fragmentShader: /* glsl */ `
-      uniform vec3 uGold;
+      uniform vec3 uInk;
       varying float vLit;
       varying float vFade;
       void main() {
         float dot = 1.0 - smoothstep(0.3, 0.5, length(gl_PointCoord - 0.5));
-        vec3 color = mix(vec3(0.24), uGold, clamp(vLit * 1.6, 0.0, 1.0));
-        gl_FragColor = vec4(color * dot * vFade, 1.0);
+        float lit = clamp(vLit * 1.6, 0.0, 1.0);
+        // Ink specks: faint at rest, full ink where a wave passes.
+        vec3 color = mix(uInk * 0.25, uInk, lit);
+        gl_FragColor = vec4(color, dot * vFade * (0.35 + lit));
       }
     `,
   })
@@ -176,7 +185,7 @@ export async function startHeroScene(options: Options): Promise<() => void> {
   )
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' })
-  renderer.setClearColor(0x000000, 1)
+  renderer.setClearColor(PAPER, 1)
   let pixelRatio = Math.min(window.devicePixelRatio, 2)
 
   const scene = new THREE.Scene()
@@ -188,11 +197,11 @@ export async function startHeroScene(options: Options): Promise<() => void> {
   const pmrem = new THREE.PMREMGenerator(renderer)
   const environment = pmrem.fromScene(room, 0.04)
   scene.environment = environment.texture
-  scene.environmentIntensity = 0.55
+  scene.environmentIntensity = 0.75
   room.dispose()
   pmrem.dispose()
   garbage.push(environment)
-  const rim = new THREE.DirectionalLight(GOLD, 5)
+  const rim = new THREE.DirectionalLight(GOLD, 2.2)
   rim.position.set(-1, 0.6, -0.35)
   scene.add(rim)
 
@@ -201,7 +210,7 @@ export async function startHeroScene(options: Options): Promise<() => void> {
     uReach: { value: 1 },
     uStep: { value: 1 },
     uPixel: { value: pixelRatio },
-    uGold: { value: new THREE.Color().setStyle(GOLD, THREE.LinearSRGBColorSpace) },
+    uInk: { value: new THREE.Color().setStyle(INK, THREE.LinearSRGBColorSpace) },
     uRipples: { value: Array.from({ length: RIPPLES }, () => new THREE.Vector3(0, 0, -100)) },
   }
 
@@ -227,8 +236,8 @@ export async function startHeroScene(options: Options): Promise<() => void> {
   })
 
   // Two thin hoops that pass in front of and behind the phones, each carrying a light.
-  const hoopMaterial = new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0 })
-  const beadMaterial = new THREE.MeshBasicMaterial({ color: '#ffe3a3', transparent: true, opacity: 0 })
+  const hoopMaterial = new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0 })
+  const beadMaterial = new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0 })
   const beadGeometry = new THREE.SphereGeometry(5, 16, 12)
   garbage.push(hoopMaterial, beadMaterial, beadGeometry)
   const orbit = new THREE.Group()
@@ -327,7 +336,7 @@ export async function startHeroScene(options: Options): Promise<() => void> {
       )
     }
 
-    hoopMaterial.opacity = p * 0.75
+    hoopMaterial.opacity = p * 0.35
     beadMaterial.opacity = p
     orbit.rotation.set(eased.y * 0.12, eased.x * 0.2, Math.sin(time * 0.2) * 0.08)
     hoops.forEach(({ bead, radius, speed }, index) => {

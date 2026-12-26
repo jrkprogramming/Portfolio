@@ -32,12 +32,12 @@ function Field(props: {
 }) {
   return (
     <div>
-      <label htmlFor={props.id} className="mb-2 block text-sm text-gray-200">
-        {props.label} {props.optional && <span className="text-gray-400">(optional)</span>}
+      <label htmlFor={props.id} className="monoLabel mb-2 block">
+        {props.label} {props.optional && <span>(optional)</span>}
       </label>
       {props.children}
       {props.error && (
-        <p id={`${props.id}-error`} className="mt-1 text-sm text-red-300" role="alert">
+        <p id={`${props.id}-error`} className="mt-1 text-sm text-danger" role="alert">
           {props.error}
         </p>
       )}
@@ -81,7 +81,7 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
     errors[field] ? { 'aria-invalid': true, 'aria-describedby': `idea-${field}-error` } : {}
 
   return (
-    <div className="bg-[#F7AB0A] text-black">
+    <div className="bg-gold text-ink">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
         <div>
           <h2 className="sectionTitle">Tell us about your app</h2>
@@ -96,23 +96,23 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
         </div>
 
       {sent ? (
-        <div role="status" className="self-start rounded-3xl bg-black p-8 text-center text-white sm:p-12">
-          <CheckCircleIcon className="mx-auto h-10 w-10 text-[#F7AB0A]" aria-hidden="true" />
+        <div role="status" className="self-start rounded-3xl border border-ink/15 bg-paper p-8 text-center text-ink sm:p-12">
+          <CheckCircleIcon className="mx-auto h-10 w-10 text-ink" aria-hidden="true" />
           <p className="mt-4 text-xl font-semibold">Thanks, we got it.</p>
-          <p className="mt-2 text-gray-300">We&#39;ll read it and reply to the email you gave us.</p>
+          <p className="mt-2 text-inksoft">We&#39;ll read it and reply to the email you gave us.</p>
           <button type="button" onClick={() => setSent(false)} className="heroButton mt-6">
             Send another
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5 self-start rounded-3xl bg-black p-5 text-white sm:p-8" noValidate>
+        <form onSubmit={handleSubmit(onSubmit)} className="relative space-y-5 self-start rounded-3xl border border-ink/15 bg-paper p-5 text-ink sm:p-8" noValidate>
           <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
             <label htmlFor="idea-website">Leave this field empty</label>
             <input id="idea-website" type="text" tabIndex={-1} autoComplete="off" {...register('website')} />
           </div>
 
           {demoApp && (
-            <p className="flex items-center justify-between gap-4 rounded-md border border-[#F7AB0A]/40 bg-[#F7AB0A]/5 px-4 py-2 text-sm">
+            <p className="flex items-center justify-between gap-4 rounded-md border border-ink/15 bg-gold/15 px-4 py-2 text-sm">
               <span>
                 You&#39;re asking for a demo of <strong>{demoApp}</strong>.
               </span>
@@ -160,11 +160,11 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
             </Field>
             <Field id="idea-timeline" label="Timeline" optional>
               <select id="idea-timeline" className="ideaInput" {...register('timeline')}>
-                <option value="" className="bg-zinc-900">
+                <option value="" className="bg-paper">
                   Choose one
                 </option>
                 {TIMELINE_OPTIONS.map((option) => (
-                  <option key={option} value={option} className="bg-zinc-900">
+                  <option key={option} value={option} className="bg-paper">
                     {option}
                   </option>
                 ))}
@@ -189,7 +189,7 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
           </Field>
 
           {failure && (
-            <p role="alert" className="rounded-md border border-red-400/40 bg-red-400/10 px-4 py-3 text-sm text-red-200">
+            <p role="alert" className="rounded-md border border-danger bg-danger/10 px-4 py-3 text-sm text-danger">
               {failure}
             </p>
           )}
@@ -197,7 +197,7 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
           <button type="submit" disabled={isSubmitting} className="ctaButton w-full disabled:cursor-wait disabled:opacity-60">
             {isSubmitting ? 'Sending…' : demoApp ? 'Request a demo' : 'Send your idea'}
           </button>
-          <p className="text-center text-sm text-gray-400">
+          <p className="text-center text-sm text-inksoft">
             We use AI tools to help review ideas. We only use your contact details to reply to you.
           </p>
         </form>

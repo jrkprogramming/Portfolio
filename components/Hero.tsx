@@ -49,17 +49,14 @@ function Hero({ onIdea }: { onIdea: () => void }) {
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 -z-10 h-full w-full transition-opacity duration-500 ${scene ? 'opacity-100' : 'opacity-0'}`}
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-28 bg-gradient-to-t from-black to-transparent"
-      />
       <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-10 sm:px-8 sm:pt-16 lg:h-[calc(100svh-4rem)] lg:max-h-[min(780px,58vw)] lg:min-h-[600px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-6 lg:pt-0">
         <div className="relative z-10 lg:pb-16">
-          <h1 className="text-balance text-[2.75rem] font-bold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
+          <p className="monoLabel">Kai Productions — A small software studio</p>
+          <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.5vw,4.75rem)] font-bold uppercase leading-[1.02] tracking-tight">
             <span className="block">Have an app idea?</span>{' '}
             <span className="block">We’ll build it with you.</span>
           </h1>
-          <p className="mt-6 max-w-md text-lg text-gray-300">
+          <p className="mt-6 max-w-md text-lg text-inksoft">
             Kai Productions is a small software studio. We design, build and run apps for people and
             businesses.
           </p>
