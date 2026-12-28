@@ -49,7 +49,7 @@ function Plates({ app, screens, tone }: Props) {
         return
       }
       const look = plateLook(offset)
-      plate.style.transform = `rotateY(${look.rotate}deg) scale(${look.scale})`
+      plate.style.transform = `rotateY(${look.rotate}deg) translateZ(${look.depth}px) scale(${look.scale})`
       plate.style.opacity = String(look.opacity)
     })
     if (nearest !== activeRef.current) {
