@@ -14,7 +14,7 @@ npm run dev
 
 ## Where things are
 
-- `data/apps.ts`: the apps on the page. To mark one live, set `status: 'live'` and its `url`. `showcase.screens` is a list of plates for the swipeable carousel (first = front plate); each plate has a `src`, `alt` and a short `caption` shown as `FIG. 0N — caption`. Add as many plates as you have screenshots.
+- `data/apps.ts`: the apps on the page. To mark one live, set `status: 'live'` and its `url`. `showcase.screens` is a list of plates for the swipeable carousel (first = front plate); each plate has a `src`, `alt` and a short `caption` shown as `FIG. 0N — caption`. Aim for six to eight plates per app. `ai` is the "AI inside" box: only set it for apps that use a model. `features` is the "What it does" list under the plates.
 - `public/apps/`: phone screenshots (the plates), 780x1688. They show made-up data. Never use a real person's.
 - `public/og.png`: the picture shown when someone shares the link.
 - `lib/heroScene.ts`: the 3D hero. It covers the plain phones once loaded; without WebGL they stay.

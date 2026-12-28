@@ -1,3 +1,4 @@
+import { SparklesIcon } from '@heroicons/react/24/outline'
 import { APPS, type AppEntry, type AppStatus } from '../data/apps'
 import { pad2 } from '../lib/plates'
 import { focusIdeaForm } from './focusIdeaForm'
@@ -53,6 +54,16 @@ function Entry({ app, index, onDemo }: EntryProps) {
           </p>
           <h3 className="mt-5 text-3xl font-bold leading-[1.05] tracking-tight sm:text-4xl lg:text-[2.75rem]">{app.name}</h3>
           <p className="mt-3 max-w-xl text-lg text-inksoft sm:text-xl [text-wrap:balance]">{app.headline}</p>
+          {app.ai && (
+            <div className="mt-8 max-w-xl border border-ink p-5 sm:p-6">
+              <p className="monoLabel flex items-center gap-2 !text-ink">
+                <SparklesIcon className="h-4 w-4" aria-hidden="true" />
+                AI inside
+              </p>
+              <p className="mt-3 text-xl font-semibold leading-snug">{app.ai.headline}</p>
+              <p className="mt-2 text-inksoft">{app.ai.detail}</p>
+            </div>
+          )}
         </div>
 
         <div>
@@ -71,6 +82,16 @@ function Entry({ app, index, onDemo }: EntryProps) {
       </div>
 
       <Plates app={app.name} screens={screens} tone={tone} />
+
+      <h4 className="monoLabel mt-10 sm:mt-12">What it does</h4>
+      <ul className="mt-4 grid gap-x-12 sm:grid-cols-2 lg:grid-cols-3">
+        {app.features.map((feature) => (
+          <li key={feature.title} className="border-t border-rule py-4">
+            <p className="font-semibold">{feature.title}</p>
+            <p className="mt-1 text-inksoft">{feature.detail}</p>
+          </li>
+        ))}
+      </ul>
     </article>
   )
 }

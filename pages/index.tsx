@@ -9,7 +9,7 @@ import IdeaForm from '../components/IdeaForm'
 import Footer from '../components/Footer'
 
 const DESCRIPTION =
-  'Kai Productions is a small software studio that builds apps for people and businesses. See what we have made and tell us about the app you have in mind.'
+  'Kai Productions is a software studio that builds apps for people and businesses, with AI where it saves real work. See what we have made and tell us about the app you have in mind.'
 
 // Set in next.config.js. Link previews need full addresses.
 const SITE_URL = process.env.SITE_URL
