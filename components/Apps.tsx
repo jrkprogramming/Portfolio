@@ -100,7 +100,7 @@ function Apps({ onDemo }: { onDemo: (name: string) => void }) {
   return (
     <div className="mx-auto max-w-7xl px-5 pb-12 pt-20 sm:px-8 sm:pt-28">
       <p className="monoLabel">{pad2(APPS.length)} Entries — Screens show sample data</p>
-      <h2 className="sectionTitle mt-4">Apps we’ve built</h2>
+      <h2 className="sectionTitle mt-4">What we’ve built</h2>
 
       <div className="mt-10">
         {APPS.map((app, index) => (

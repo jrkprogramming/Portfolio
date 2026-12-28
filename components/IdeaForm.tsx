@@ -16,9 +16,8 @@ type Inputs = {
 type Props = { demoApp: string; onClearDemo: () => void }
 
 const STEPS = [
-  ['Tell us your idea', 'A few sentences is plenty.'],
-  ['We review it', 'We look at who it helps, how we would build it and what it would take.'],
-  ['We get back to you', 'If it is a fit, we plan it and build it with you.'],
+  ['We review it', 'we look at who it helps, how we would build it and what it would take.'],
+  ['We get back to you', 'if it is a fit, we plan it and build it with you.'],
 ]
 
 const GENERIC_ERROR = 'Something went wrong sending that. Please try again.'
@@ -84,7 +83,11 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
     <div className="bg-gold text-ink">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
         <div>
-          <h2 className="sectionTitle">Tell us about your app</h2>
+          <h2 className="sectionTitle">Tell us what you need</h2>
+          <p className="mt-6 max-w-md text-lg">
+            A few sentences is plenty. Describe it in your own words — big, small, or half-formed —
+            and we’ll take it from there.
+          </p>
           <ol className="mt-8 max-w-md space-y-5 text-lg">
             {STEPS.map(([title, detail]) => (
               <li key={title}>
@@ -174,7 +177,7 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
 
           <Field
             id="idea-idea"
-            label={demoApp ? 'What would you like to see?' : 'What should the app do?'}
+            label={demoApp ? 'What would you like to see?' : 'What do you need built?'}
             error={errors.idea?.message}
           >
             <textarea
