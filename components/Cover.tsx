@@ -4,11 +4,13 @@ const SEEN_KEY = '***'
 
 /**
  * Hides the cover before the first paint for visitors who already saw it or
- * ask for reduced motion. A blocking inline script runs during parse, before
- * anything is painted, so those visitors never see the page behind the cover
- * either.
+ * ask for reduced motion. A blocking inline script runs during parse and
+ * injects a stylesheet, so those visitors never see the page behind the cover
+ * either. It injects a rule instead of touching the div's attributes:
+ * mutating a React-managed node before hydration triggers a hydration
+ * mismatch warning.
  */
-const PREPAINT_HIDE = `(function(){try{if(location.search.indexOf('cover')>-1)return;var e=document.getElementById('kai-cover');if(!e)return;if(sessionStorage.getItem('kai-cover-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){e.style.display='none';}}catch(x){}})();`
+const PREPAINT_HIDE = `(function(){try{if(location.search.indexOf('cover')>-1)return;if(sessionStorage.getItem('kai-cover-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){var s=document.createElement('style');s.textContent='#kai-cover{display:none}';document.head.appendChild(s);}}catch(x){}})();`
 
 /**
  * The cover moment, quoted from aicodingdictionary.com: the wordmark alone on
