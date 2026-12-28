@@ -29,7 +29,7 @@ function AppLink({ app, onDemo, className }: DemoProps) {
       }}
       className={className}
     >
-      Request a demo<span className="sr-only"> of {app.name}</span>
+      Request Access<span className="sr-only"> to {app.name}</span>
     </a>
   )
 }

@@ -11,7 +11,7 @@ export function LogoMark({ className = '' }: { className?: string }) {
 function Logo() {
   return (
     <span className="flex items-center gap-2.5 whitespace-nowrap text-base font-semibold sm:text-lg">
-      <LogoMark className="h-6 w-6 text-[#F7AB0A]" />
+      <LogoMark className="h-6 w-6 text-accent" />
       Kai Productions
     </span>
   )

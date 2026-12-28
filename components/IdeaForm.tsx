@@ -80,7 +80,7 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
     errors[field] ? { 'aria-invalid': true, 'aria-describedby': `idea-${field}-error` } : {}
 
   return (
-    <div className="bg-gold text-ink">
+    <div className="bg-accent text-paper">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16">
         <div>
           <h2 className="sectionTitle">Tell us what you need</h2>
@@ -115,9 +115,9 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
           </div>
 
           {demoApp && (
-            <p className="flex items-center justify-between gap-4 rounded-md border border-ink/15 bg-gold/15 px-4 py-2 text-sm">
+            <p className="flex items-center justify-between gap-4 rounded-md border border-ink/15 bg-accent/10 px-4 py-2 text-sm">
               <span>
-                You&#39;re asking for a demo of <strong>{demoApp}</strong>.
+                You&#39;re requesting access to <strong>{demoApp}</strong>.
               </span>
               <button type="button" onClick={onClearDemo} className="navLink shrink-0 underline">
                 Send an idea instead
@@ -198,7 +198,7 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
           )}
 
           <button type="submit" disabled={isSubmitting} className="ctaButton w-full disabled:cursor-wait disabled:opacity-60">
-            {isSubmitting ? 'Sending…' : demoApp ? 'Request a demo' : 'Send your idea'}
+            {isSubmitting ? 'Sending…' : demoApp ? 'Request Access' : 'Send your idea'}
           </button>
           <p className="text-center text-sm text-inksoft">
             We use AI tools to help review ideas. We only use your contact details to reply to you.
