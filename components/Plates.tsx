@@ -179,7 +179,7 @@ function Plates({ app, screens, tone }: Props) {
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <p className="monoLabel min-w-0 flex-1" aria-live="polite">
-          FIG. {pad2(active + 1)} — {screens[active].caption}
+          FIG. {pad2(active + 1)}: {screens[active].caption}
         </p>
         <div className="flex gap-2">
           <button

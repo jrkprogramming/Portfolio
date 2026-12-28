@@ -85,7 +85,7 @@ function IdeaForm({ demoApp, onClearDemo }: Props) {
         <div>
           <h2 className="sectionTitle">Tell us what you need</h2>
           <p className="mt-6 max-w-md text-lg">
-            A few sentences is plenty. Describe it in your own words — big, small, or half-formed —
+            A few sentences is plenty. Describe it in your own words, big, small, or half-formed,
             and we’ll take it from there.
           </p>
           <ol className="mt-8 max-w-md space-y-5 text-lg">
