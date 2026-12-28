@@ -9,7 +9,7 @@
     --ink: #1a1a19;
     --inksoft: #55554f;
     --rule: #c9c9c3;
-    --gold: #f7ab0a;
+    --accent: #4c4c47;
     --danger: #b42318;
   }
 
@@ -42,7 +42,7 @@
   }
 
   .ctaButton {
-    @apply focusRing inline-flex min-h-[44px] items-center justify-center rounded-full bg-gold px-6 py-3 font-semibold text-ink transition-colors hover:bg-[#ffc23d];
+    @apply focusRing inline-flex min-h-[44px] items-center justify-center rounded-full bg-accent px-6 py-3 font-semibold text-paper transition-colors hover:bg-[#3a3a35];
   }
 
   .heroButton {
@@ -99,7 +99,7 @@
 
   .pulseCircles i:nth-child(4) {
     --size: 800;
-    border-color: #f7ab0a;
+    border-color: #4c4c47;
     opacity: 0.4;
   }
 

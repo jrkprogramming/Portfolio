@@ -135,7 +135,7 @@ function IdeaCard({ idea }: { idea: DashboardIdea }) {
       </p>
 
       {idea.brief && (
-        <details open={idea.stage === 'review'} className="mt-5 rounded-md border border-rule bg-gold/10 p-4">
+        <details open={idea.stage === 'review'} className="mt-5 rounded-md border border-rule bg-accent/10 p-4">
           <summary className="focusRing cursor-pointer rounded font-semibold text-ink">Agents&#39; brief</summary>
           <p className="mt-3 max-w-prose whitespace-pre-wrap break-words text-sm leading-relaxed text-ink">{idea.brief}</p>
         </details>
@@ -211,7 +211,7 @@ function Ideas({ ideas }: { ideas: DashboardIdea[] }) {
             onClick={() => setStage(item.id)}
             className={`focusRing min-h-[44px] rounded-full border px-4 text-sm transition-colors ${
               stage === item.id
-                ? 'border-gold bg-gold font-semibold text-ink'
+                ? 'border-accent bg-accent font-semibold text-paper'
                 : 'border-inksoft text-ink hover:border-ink'
             }`}
           >

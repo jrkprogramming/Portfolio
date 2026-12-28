@@ -158,3 +158,20 @@ pixel-ratio downgrade, context-lost fallback, reduced-motion still frame). Chang
    entry layout with the plates strip below the definitions.
 9. Dashboard remains fully readable (no gray-on-paper), behaviour unchanged.
 10. `npm run lint`, `npm test` and `npm run build` all pass.
+
+## Revision: monochrome gray accent (JRK, Dec 27 2026)
+
+The gold accent (`#F7AB0A`) is retired; the palette is now fully monochrome for an
+artsy-minimalist, sophisticated read. Direction above stands, with these substitutions
+(the `gold` rows and mentions in sections 2 and 4 are superseded):
+
+| Token     | Value     | Use |
+| --------- | --------- | --- |
+| `accent`  | `#4C4C47` | Replaces `gold`. Fills only: CTA button bg (paper text, hover `#3A3A35`), the ideas band (paper text), dashboard brief tint and active stage pill, hero hoop beads, the fourth CSS fallback ring, logo mark (on paper). Never as text on paper at full strength below 3:1 — it is a fill token. |
+| `rim`     | `#9C9C95` | Hero three.js directional rim light only (neutral glint on the metal edges). |
+
+- Logo mark: graphite `accent` on paper (header/footer); favicon/icon K moves to paper
+  `#EAEAE8` on the black tile.
+- Per-app CTA and the demo-context submit label read **Request Access** (was "Request a
+  demo"); the form's demo notice reads "You're requesting access to {app}".
+- `og.png` still carries the old gold logo; regenerating it is a known follow-up.

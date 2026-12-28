@@ -13,7 +13,7 @@ module.exports = {
         ink: "#1A1A19",
         inksoft: "#55554F",
         rule: "#C9C9C3",
-        gold: "#F7AB0A",
+        accent: "#4C4C47",
         danger: "#B42318",
       },
     },

@@ -8,7 +8,8 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
  * top of the <Phone> it replaces and then turns into its pose.
  */
 
-const GOLD = '#F7AB0A'
+const ACCENT = '#4C4C47'
+const RIM_LIGHT = '#9C9C95'
 const INK = '#1A1A19'
 const PAPER = '#EAEAE8'
 const FOV = 32
@@ -201,7 +202,7 @@ export async function startHeroScene(options: Options): Promise<() => void> {
   room.dispose()
   pmrem.dispose()
   garbage.push(environment)
-  const rim = new THREE.DirectionalLight(GOLD, 2.2)
+  const rim = new THREE.DirectionalLight(RIM_LIGHT, 2.2)
   rim.position.set(-1, 0.6, -0.35)
   scene.add(rim)
 
@@ -237,7 +238,7 @@ export async function startHeroScene(options: Options): Promise<() => void> {
 
   // Two thin hoops that pass in front of and behind the phones, each carrying a light.
   const hoopMaterial = new THREE.MeshBasicMaterial({ color: INK, transparent: true, opacity: 0 })
-  const beadMaterial = new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0 })
+  const beadMaterial = new THREE.MeshBasicMaterial({ color: ACCENT, transparent: true, opacity: 0 })
   const beadGeometry = new THREE.SphereGeometry(5, 16, 12)
   garbage.push(hoopMaterial, beadMaterial, beadGeometry)
   const orbit = new THREE.Group()
