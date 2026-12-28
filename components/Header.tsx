@@ -10,7 +10,7 @@ function Header({ onIdea }: { onIdea: () => void }) {
         </a>
         <nav aria-label="Page sections" className="flex items-center gap-5 sm:gap-7">
           <a href="#apps" className="navLink">
-            Apps
+            What we build
           </a>
           <a href="#about" className="navLink hidden sm:inline-block">
             About
