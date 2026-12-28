@@ -41,16 +41,17 @@ function Cover() {
           return
         }
       }
+      // Mark the session as having seen the cover at play start, not at play
+      // end: a refresh mid-play must not replay it. Private mode just gets
+      // the cover again next load.
+      try {
+        sessionStorage.setItem(SEEN_KEY, '1')
+      } catch {
+        // Private mode: the cover simply plays again next load.
+      }
       // The CSS fades the cover out at 2.5s; unmount once it is fully gone.
       timers.current.push(
         window.setTimeout(() => setVisible(false), 3050),
-        window.setTimeout(() => {
-          try {
-            sessionStorage.setItem(SEEN_KEY, '1')
-          } catch {
-            // Private mode: the cover simply plays again next load.
-          }
-        }, 3050),
       )
     }, 0)
     return () => {
