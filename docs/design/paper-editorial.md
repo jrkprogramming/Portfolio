@@ -176,9 +176,9 @@ artsy-minimalist, sophisticated read. Direction above stands, with these substit
   demo"); the form's demo notice reads "You're requesting access to {app}".
 - Plates coverflow recedes in real depth now: side plates tilt up to 10 degrees and sit up
   to 90px behind the strip plane (`translateZ` under the strip's 1200px perspective).
-- First-load cover moment, quoted from aicodingdictionary.com: the wordmark alone on paper
-  with a hairline that draws itself, then the page. Once per session; skipped entirely for
-  reduced-motion visitors. Approved timing (JRK, Dec 28 2026): 3.0s total, wordmark rise
-  0 to 0.6s, hairline draw 0.35 to 0.95s, hold to 2.5s, 0.5s fade. `?cover` forces a replay
-  for review.
+- Cover moment on every load, quoted from aicodingdictionary.com: the wordmark alone on
+  paper with a hairline that draws itself, then the page. Plays on every refresh; the
+  once-per-session suppression was removed at JRK's direction (Dec 28 2026). Reduced-motion
+  visitors skip it entirely via a CSS media query. Approved timing: 3.0s total, wordmark
+  rise 0 to 0.6s, hairline draw 0.35 to 0.95s, hold to 2.5s, 0.5s fade.
 - `og.png` still carries the old gold logo; regenerating it is a known follow-up.
