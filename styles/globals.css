@@ -148,16 +148,16 @@
 
 /* The first-load cover: wordmark rises, the hairline draws, then the page. */
 .cover {
-  animation: cover-out 0.5s ease 2s forwards;
+  animation: cover-out 0.4s ease 1s forwards;
 }
 
 .coverWord {
-  animation: cover-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: cover-rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .coverRule {
   transform-origin: left center;
-  animation: rule-draw 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.4s both;
+  animation: rule-draw 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.25s both;
 }
 
 @keyframes cover-rise {
