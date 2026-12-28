@@ -148,7 +148,7 @@
 
 /* The first-load cover: wordmark rises, the hairline draws, then the page. */
 .cover {
-  animation: cover-out 0.5s ease 3s forwards;
+  animation: cover-out 0.5s ease 2s forwards;
 }
 
 .coverWord {
