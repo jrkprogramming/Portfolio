@@ -25,10 +25,12 @@ test('offsetFromCentre is clamped and safe on a zero step', () => {
 })
 
 test('plateLook keeps the centred plate flat and the far plates tilted', () => {
-  assert.deepEqual(plateLook(0), { rotate: -0, scale: 1, opacity: 1 })
+  assert.deepEqual(plateLook(0), { rotate: -0, scale: 1, opacity: 1, depth: -0 })
   const far = plateLook(1)
-  assert.equal(far.rotate, -7)
-  assert.equal(far.scale, 0.96)
-  assert.ok(Math.abs(far.opacity - 0.85) < 1e-9)
-  assert.equal(plateLook(-1).rotate, 7)
+  assert.equal(far.rotate, -10)
+  assert.equal(far.scale, 0.97)
+  assert.ok(Math.abs(far.opacity - 0.88) < 1e-9)
+  assert.equal(far.depth, -90)
+  assert.equal(plateLook(-1).rotate, 10)
+  assert.equal(plateLook(-1).depth, -90)
 })

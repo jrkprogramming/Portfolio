@@ -22,8 +22,17 @@ export function offsetFromCentre(plateCentre: number, stripCentre: number, step:
   return Math.max(-1, Math.min(1, (plateCentre - stripCentre) / step))
 }
 
-/** The look of a plate at a given offset: tilt up to 7 degrees, scale to 0.96, opacity to 0.85. */
-export function plateLook(offset: number): { rotate: number; scale: number; opacity: number } {
+/**
+ * The look of a plate at a given offset: tilt up to 10 degrees, recede up to
+ * 90px behind the strip plane (translateZ under the strip's perspective),
+ * scale to 0.97 and opacity to 0.88 at a full step away.
+ */
+export function plateLook(offset: number): { rotate: number; scale: number; opacity: number; depth: number } {
   const distance = Math.abs(offset)
-  return { rotate: -offset * 7, scale: 1 - 0.04 * distance, opacity: 1 - 0.15 * distance }
+  return {
+    rotate: -offset * 10,
+    scale: 1 - 0.03 * distance,
+    opacity: 1 - 0.12 * distance,
+    depth: -90 * distance,
+  }
 }
