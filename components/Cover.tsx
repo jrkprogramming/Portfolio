@@ -19,13 +19,17 @@ function Cover() {
     // and emulated contexts suspend animation frames entirely.
     const decide = window.setTimeout(() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      let seen = true
-      try {
-        seen = sessionStorage.getItem(SEEN_KEY) === '1'
-      } catch {
-        seen = true
+      // ?cover forces the moment for review, bypassing the once-per-session flag.
+      const forced = new URLSearchParams(window.location.search).has('cover')
+      if (!forced) {
+        let seen = true
+        try {
+          seen = sessionStorage.getItem(SEEN_KEY) === '1'
+        } catch {
+          seen = true
+        }
+        if (seen) return
       }
-      if (seen) return
       setShow(true)
       // The CSS fades the cover out at 1.45s; unmount once it is fully gone.
       timers.current.push(
