@@ -146,6 +146,40 @@
   }
 }
 
+/* The first-load cover: wordmark rises, the hairline draws, then the page. */
+.cover {
+  animation: cover-out 0.45s ease 1.45s forwards;
+}
+
+.coverWord {
+  animation: cover-rise 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.coverRule {
+  transform-origin: left center;
+  animation: rule-draw 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+}
+
+@keyframes cover-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes cover-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 @keyframes pulse-out {
   75%,
   100% {
