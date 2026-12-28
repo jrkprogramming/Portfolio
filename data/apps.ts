@@ -4,7 +4,7 @@ export type Screen = {
   /** 780x1688 phone screenshot in /public/apps. Use made-up data, never a real person's. */
   src: string
   alt: string
-  /** Short phrase shown under the plate as "FIG. 0N — caption". */
+  /** Short phrase shown under the plate as "FIG. 0N: caption". */
   caption: string
 }
 
