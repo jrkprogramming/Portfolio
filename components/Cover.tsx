@@ -3,24 +3,32 @@ import { useEffect, useRef, useState } from 'react'
 const SEEN_KEY = '***'
 
 /**
+ * Hides the cover before the first paint for visitors who already saw it or
+ * ask for reduced motion. A blocking inline script runs during parse, before
+ * anything is painted, so those visitors never see the page behind the cover
+ * either.
+ */
+const PREPAINT_HIDE = `(function(){try{if(location.search.indexOf('cover')>-1)return;var e=document.getElementById('kai-cover');if(!e)return;if(sessionStorage.getItem('kai-cover-seen')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){e.style.display='none';}}catch(x){}})();`
+
+/**
  * The cover moment, quoted from aicodingdictionary.com: the wordmark alone on
  * paper, a hairline that draws itself, then the page. Once per session, and
  * never for visitors who ask for reduced motion.
+ *
+ * The cover lives in the server-rendered markup, not behind a client gate: a
+ * gate that mounts after hydration paints the main page first and then slams
+ * the cover on top, which is the flash JRK caught. The effect below only
+ * decides whether the already-painted cover stays or goes.
  */
 function Cover() {
-  const [show, setShow] = useState(false)
-  const [gone, setGone] = useState(false)
+  // True on the server and on the first client render so hydration matches
+  // the SSR markup; the pre-paint script hides it early for skip-visitors.
+  const [visible, setVisible] = useState(true)
   const timers = useRef<number[]>([])
 
   useEffect(() => {
-    // Decide just after mount: reading the session flag and the motion
-    // preference is external state, and mounting the cover a tick later keeps
-    // it out of the commit's render cascade. A timer, not rAF: some embedded
-    // and emulated contexts suspend animation frames entirely.
     const decide = window.setTimeout(() => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-      // ?cover forces the moment for review, bypassing the once-per-session flag.
-      const forced = new URLSearchParams(window.location.search).has('cover')
+      const forced = window.location.search.indexOf('cover') !== -1
       if (!forced) {
         let seen = true
         try {
@@ -28,12 +36,14 @@ function Cover() {
         } catch {
           seen = true
         }
-        if (seen) return
+        if (seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setVisible(false)
+          return
+        }
       }
-      setShow(true)
       // The CSS fades the cover out at 2.5s; unmount once it is fully gone.
       timers.current.push(
-        window.setTimeout(() => setGone(true), 3050),
+        window.setTimeout(() => setVisible(false), 3050),
         window.setTimeout(() => {
           try {
             sessionStorage.setItem(SEEN_KEY, '1')
@@ -50,17 +60,24 @@ function Cover() {
     }
   }, [])
 
-  if (!show || gone) return null
+  if (!visible) return null
 
   return (
-    <div aria-hidden="true" className="cover fixed inset-0 z-50 flex items-center justify-center bg-paper">
-      <div className="px-6 text-center">
-        <p className="coverWord text-[clamp(2rem,6vw,3.5rem)] font-bold uppercase leading-none tracking-tight">
-          Kai Productions
-        </p>
-        <span className="coverRule mx-auto mt-5 block h-px w-44 bg-ink sm:w-56" />
+    <>
+      <div
+        id="kai-cover"
+        aria-hidden="true"
+        className="cover fixed inset-0 z-50 flex items-center justify-center bg-paper"
+      >
+        <div className="px-6 text-center">
+          <p className="coverWord text-[clamp(2rem,6vw,3.5rem)] font-bold uppercase leading-none tracking-tight">
+            Kai Productions
+          </p>
+          <span className="coverRule mx-auto mt-5 block h-px w-44 bg-ink sm:w-56" />
+        </div>
       </div>
-    </div>
+      <script dangerouslySetInnerHTML={{ __html: PREPAINT_HIDE }} />
+    </>
   )
 }
 
