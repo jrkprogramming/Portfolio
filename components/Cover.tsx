@@ -31,16 +31,16 @@ function Cover() {
         if (seen) return
       }
       setShow(true)
-      // The CSS fades the cover out at 1.45s; unmount once it is fully gone.
+      // The CSS fades the cover out at 3s; unmount once it is fully gone.
       timers.current.push(
-        window.setTimeout(() => setGone(true), 1950),
+        window.setTimeout(() => setGone(true), 3550),
         window.setTimeout(() => {
           try {
             sessionStorage.setItem(SEEN_KEY, '1')
           } catch {
             // Private mode: the cover simply plays again next load.
           }
-        }, 1950),
+        }, 3550),
       )
     }, 0)
     return () => {
