@@ -51,7 +51,7 @@ function Hero({ onIdea }: { onIdea: () => void }) {
       />
       <div className="mx-auto grid max-w-7xl gap-10 px-5 pt-10 sm:px-8 sm:pt-16 lg:h-[calc(100svh-4rem)] lg:max-h-[min(780px,58vw)] lg:min-h-[600px] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-6 lg:pt-0">
         <div className="relative z-10 lg:pb-16">
-          <p className="monoLabel">KAI PRODUCTIONS - SOFTWARE STUDIO</p>
+          <p className="monoLabel">SOFTWARE STUDIO - BASED IN CHICAGO</p>
           <h1 className="mt-5 text-balance text-[clamp(2.75rem,6.5vw,4.75rem)] font-bold uppercase leading-[1.02] tracking-tight">
             We build the things you wish existed.
           </h1>
